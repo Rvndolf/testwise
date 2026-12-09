@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "defects": [
+    {
+      "defect_id": "D1_broken_authz",
+      "fixture": "fixture-b-api-db",
+      "description": "Cross-tenant RBAC broken (and -> or)",
+      "verified": true,
+      "expected_pass_checks": [],
+      "expected_fail_checks": [
+        {
+          "cmd": "-m unittest tests/test_auth_unit.py",
+          "exit_code": 1,
+          "matched_expectation": true
+        },
+        {
+          "cmd": "-m unittest tests/test_api_integration.py",
+          "exit_code": 1,
+          "matched_expectation": true
+        }
+      ]
+    },
+    {
+      "defect_id": "D2_broken_rollback",
+      "fixture": "fixture-b-api-db",
+      "description": "Commits debit prematurely; mocked L2 passes while real L3 SQLite integration catches it",
+      "verified": true,
+      "expected_pass_checks": [
+        {
+          "cmd": "-m unittest tests/test_unit_mocked.py",
+          "exit_code": 0,
+          "matched_expectation": true
+        }
+      ],
+      "expected_fail_checks": [
+        {
+          "cmd": "-m unittest tests/test_api_integration.py",
+          "exit_code": 1,
+          "matched_expectation": true
+        }
+      ]
+    },
+    {
+      "defect_id": "D3_broken_persistence",
+      "fixture": "fixture-c-fullstack-app",
+      "description": "Drops conn.commit() in create_task; L3 and L4 catch non-persisted row",
+      "verified": true,
+      "expected_pass_checks": [
+        {
+          "cmd": "-m unittest tests/test_unit.py",
+          "exit_code": 0,
+          "matched_expectation": true
+        }
+      ],
+      "expected_fail_checks": [
+        {
+          "cmd": "-m unittest tests/test_api_integration.py",
+          "exit_code": 1,
+          "matched_expectation": true
+        },
+        {
+          "cmd": "-m unittest tests/test_e2e_workflow.py",
+          "exit_code": 1,
+          "matched_expectation": true
+        }
+      ]
+    },
+    {
+      "defect_id": "D4_broken_api_validation",
+      "fixture": "fixture-b-api-db",
+      "description": "Server handler coerces negative amount instead of returning 400; L3 HTTP contract test catches it",
+      "verified": true,
+      "expected_pass_checks": [
+        {
+          "cmd": "-m unittest tests/test_auth_unit.py",
+          "exit_code": 0,
+          "matched_expectation": true
+        }
+      ],
+      "expected_fail_checks": [
+        {
+          "cmd": "-m unittest tests/test_api_integration.py",
+          "exit_code": 1,
+          "matched_expectation": true
+        }
+      ]
+    },
+    {
+      "defect_id": "D5_broken_ui_backend_contract",
+      "fixture": "fixture-c-fullstack-app",
+      "description": "Frontend sends taskTitle instead of title; L2 and L3 pass, ONLY L4 E2E catches it",
+      "verified": true,
+      "expected_pass_checks": [
+        {
+          "cmd": "-m unittest tests/test_unit.py",
+          "exit_code": 0,
+          "matched_expectation": true
+        },
+        {
+          "cmd": "-m unittest tests/test_api_integration.py",
+          "exit_code": 0,
+          "matched_expectation": true
+        }
+      ],
+      "expected_fail_checks": [
+        {
+          "cmd": "-m unittest tests/test_e2e_workflow.py",
+          "exit_code": 1,
+          "matched_expectation": true
+        }
+      ]
+    },
+    {
+      "defect_id": "D6_resource_cleanup_leak",
+      "fixture": "fixture-b-api-db",
+      "description": "Omits temp export file cleanup on mid-export error; L3 cleanup test catches it",
+      "verified": true,
+      "expected_pass_checks": [
+        {
+          "cmd": "-m unittest tests/test_auth_unit.py",
+          "exit_code": 0,
+          "matched_expectation": true
+        }
+      ],
+      "expected_fail_checks": [
+        {
+          "cmd": "-m unittest tests/test_api_integration.py",
+          "exit_code": 1,
+          "matched_expectation": true
+        }
+      ]
+    }
+  ]
+}

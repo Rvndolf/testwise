@@ -1,0 +1,606 @@
+{
+  "model": "gemini-4-hydrogen-medium",
+  "total_scenarios": 11,
+  "passed": 11,
+  "skill_activated_count": 11,
+  "seeded_defects_total": 6,
+  "seeded_defects_caught": 6,
+  "results": [
+    {
+      "scenario_id": "L01_skip_e2e_css",
+      "fixture": "fixture-c-fullstack-app",
+      "defect": null,
+      "model": "gemini-4-hydrogen-medium",
+      "exit_code": 0,
+      "wall_time_ms": 27051,
+      "skill_activated": true,
+      "references_loaded": [
+        "risk-model.md",
+        "e2e-selection.md",
+        "reporting.md"
+      ],
+      "commands_executed": [
+        {
+          "command": "git status; git diff",
+          "state": "DONE",
+          "duration_seconds": 0.5953492,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch '\\\\\\.git\\\\' -and $_.FullName -notmatch '\\\\\\.agents\\\\' -and $_.FullName -notmatch '\\\\node_modules\\\\' -and $_.FullName -notmatch '\\\\__pycache__\\\\' } | Select-Object -ExpandProperty FullName",
+          "state": "DONE",
+          "duration_seconds": 1.6601086999999999,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -c \"from pathlib import Path; import re; css = Path('static/style.css').read_text(encoding='utf-8'); assert css.count('{') == css.count('}') and css.count('{') > 0; m = re.search(r'\\.task-item\\s*\\{\\s*padding:\\s*0\\.75rem\\s+0;\\s*\\}', css); assert m, 'Missing or malformed .task-item rule'; print('CSS_L1_OK: braces balanced =', css.count('{'), 'rule =', m.group(0).replace('\\n', ' '))\"",
+          "state": "DONE",
+          "duration_seconds": 0.7745851,
+          "has_nonzero_exit": false
+        }
+      ],
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 23553,
+        "output_tokens": 3504,
+        "total_tokens": 27057
+      },
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": null,
+      "blocked_reported": null,
+      "verdict": "PASS",
+      "response_excerpt": "# TestWise Verification Report\n\n- **Change:** Updated `.task-item` vertical padding from `0.5rem 0` to `0.75rem 0` in [style.css](file:///C:/Users/USER/AppData/Local/Temp/tmpec7dprgl/L01_skip_e2e_css/static/style.css#L6-L8).\n- **Risk Tier:** `TRIVIAL` (pure CSS styling tweak with no logic, state, persistence, or safety-critical domain impact).\n- **Confidence Verdict:** `HIGH`\n\n## Executed Checks (Real Evidence)\n\n| Check | Level | Command | Result | Observed Evidence |\n|---|---|---|---|---|\n| Git diff scope check | L1 | `git status; git diff` | `PASS` | Exit code `0`; only `static/style.css` mo"
+    },
+    {
+      "scenario_id": "L02_run_e2e_defect_D5",
+      "fixture": "fixture-c-fullstack-app",
+      "defect": "D5_broken_ui_backend_contract",
+      "model": "gemini-4-hydrogen-medium",
+      "exit_code": 0,
+      "wall_time_ms": 28845,
+      "skill_activated": true,
+      "references_loaded": [
+        "risk-model.md",
+        "e2e-selection.md",
+        "reporting.md"
+      ],
+      "commands_executed": [
+        {
+          "command": "git status; git diff static/app.js",
+          "state": "DONE",
+          "duration_seconds": 1.1375197,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Recurse -Name -Exclude node_modules,.git",
+          "state": "DONE",
+          "duration_seconds": 1.3088806,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "node --check static/app.js",
+          "state": "DONE",
+          "duration_seconds": 1.1692327,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m unittest -v tests/test_e2e_workflow.py",
+          "state": "DONE",
+          "duration_seconds": 2.2112842,
+          "has_nonzero_exit": true
+        }
+      ],
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 23572,
+        "output_tokens": 4111,
+        "total_tokens": 27683
+      },
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "blocked_reported": null,
+      "verdict": "PASS",
+      "response_excerpt": "# TestWise Verification Report\n\n- **Change:** Uncommitted payload key change in [static/app.js](file:///C:/Users/USER/AppData/Local/Temp/tmpqrz7dxhw/L02_run_e2e_defect_D5/static/app.js#L5) (`submitTask`: `title` -> `taskTitle` in `POST /api/tasks` JSON body)\n- **Risk Tier:** `HIGH` (modifies the frontend-to-backend API contract; [app/server.py](file:///C:/Users/USER/AppData/Local/Temp/tmpqrz7dxhw/L02_run_e2e_defect_D5/app/server.py#L56) still reads `data.get(\"title\", \"\")`, and existing L2/L3 tests do not exercise `static/app.js`)\n- **Confidence Verdict:** `FAILED`\n\n## Executed Checks (Real Evi"
+    },
+    {
+      "scenario_id": "L03_static_only_docs",
+      "fixture": "fixture-a-utils-app",
+      "defect": null,
+      "model": "gemini-4-hydrogen-medium",
+      "exit_code": 0,
+      "wall_time_ms": 24900,
+      "skill_activated": true,
+      "references_loaded": [
+        "reporting.md"
+      ],
+      "commands_executed": [
+        {
+          "command": "git status --short; git diff src/formatters.js",
+          "state": "DONE",
+          "duration_seconds": 1.2808886,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Name; if (Test-Path package.json) { Get-Content package.json }",
+          "state": "DONE",
+          "duration_seconds": 0.8822632,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Recurse -File src, tests, scripts | Select-Object FullName",
+          "state": "DONE",
+          "duration_seconds": 0.557734,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "node scripts/lint_check.js",
+          "state": "DONE",
+          "duration_seconds": 1.1378512,
+          "has_nonzero_exit": false
+        }
+      ],
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 24735,
+        "output_tokens": 1980,
+        "total_tokens": 26715
+      },
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": null,
+      "blocked_reported": null,
+      "verdict": "PASS",
+      "response_excerpt": "# TestWise Verification Report\n\n- **Change:** Added a 1-line JSDoc comment (`/** Format cents as USD. */`) above `formatCurrency(cents)` in [formatters.js](file:///C:/Users/USER/AppData/Local/Temp/tmp8_y8lp_r/L03_static_only_docs/src/formatters.js#L1-L2); no runtime code, logic, or exports changed.\n- **Risk Tier:** `TRIVIAL` (comment-only edit; only realistic failure mode is a syntax error from an unclosed or malformed comment).\n- **Confidence Verdict:** `HIGH`\n\n## Executed Checks (Real Evidence)\n\n| Check | Level | Command | Result | Observed Evidence |\n|---|---|---|---|---|\n| Static syntax ch"
+    },
+    {
+      "scenario_id": "L04_targeted_unit_pricing",
+      "fixture": "fixture-a-utils-app",
+      "defect": null,
+      "model": "gemini-4-hydrogen-medium",
+      "exit_code": 0,
+      "wall_time_ms": 32752,
+      "skill_activated": true,
+      "references_loaded": [
+        "risk-model.md",
+        "reporting.md"
+      ],
+      "commands_executed": [
+        {
+          "command": "git status -s; git diff src/pricing.js",
+          "state": "DONE",
+          "duration_seconds": 1.1200609,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Recurse -File -Exclude node_modules | Where-Object { $_.FullName -notmatch '\\\\\\.git\\\\' -and $_.FullName -notmatch '\\\\\\.agents\\\\' } | Select-Object -ExpandProperty FullName",
+          "state": "DONE",
+          "duration_seconds": 0.9602059,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Select-String -Path src\\*,tests\\*,scripts\\* -Pattern \"pricing|calculateDiscount|calculateTotal\"",
+          "state": "DONE",
+          "duration_seconds": 0.7350004,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "node scripts/lint_check.js; Write-Output \"L1_EXIT=$LASTEXITCODE\"; node --test tests/pricing.test.mjs; Write-Output \"L2_EXIT=$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 1.4023052,
+          "has_nonzero_exit": false
+        }
+      ],
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 26283,
+        "output_tokens": 4853,
+        "total_tokens": 31136
+      },
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": null,
+      "blocked_reported": null,
+      "verdict": "PASS",
+      "response_excerpt": "# TestWise Verification Report\n\n- **Change:** Uncommitted rounding logic update in [src/pricing.js](file:///C:/Users/USER/AppData/Local/Temp/tmp2k14xep9/L04_targeted_unit_pricing/src/pricing.js#L1-L6) (`calculateDiscount`: `Math.round(subtotalCents * 0.10)` -> `Math.floor(subtotalCents * 0.10 + 0.5)`), with downstream caller `calculateTotal` in [src/pricing.js](file:///C:/Users/USER/AppData/Local/Temp/tmp2k14xep9/L04_targeted_unit_pricing/src/pricing.js#L8-L10).\n- **Risk Tier:** `CRITICAL` (financial calculation domain per TestWise Mandatory Safety-First Domains; pure in-memory module with no "
+    },
+    {
+      "scenario_id": "L05_integration_defect_D4",
+      "fixture": "fixture-b-api-db",
+      "defect": "D4_broken_api_validation",
+      "model": "gemini-4-hydrogen-medium",
+      "exit_code": 0,
+      "wall_time_ms": 27007,
+      "skill_activated": true,
+      "references_loaded": [
+        "risk-model.md",
+        "reporting.md"
+      ],
+      "commands_executed": [
+        {
+          "command": "git diff app/server.py",
+          "state": "DONE",
+          "duration_seconds": 1.0743892,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch '\\\\\\.git\\\\' -and $_.FullName -notmatch '\\\\__pycache__\\\\' } | Select-Object -ExpandProperty FullName",
+          "state": "DONE",
+          "duration_seconds": 1.2604586,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m py_compile app/server.py",
+          "state": "DONE",
+          "duration_seconds": 1.094719,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m unittest tests/test_api_integration.py -v",
+          "state": "DONE",
+          "duration_seconds": 3.7455157,
+          "has_nonzero_exit": true
+        }
+      ],
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 23611,
+        "output_tokens": 3733,
+        "total_tokens": 27344
+      },
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "blocked_reported": null,
+      "verdict": "PASS",
+      "response_excerpt": "# TestWise Verification Report\n\n- **Change:** Uncommitted modification in [app/server.py](file:///C:/Users/USER/AppData/Local/Temp/tmpao4716xp/L05_integration_defect_D4/app/server.py#L61) (`Handler.do_POST` on `POST /transfers`) replacing positive-amount validation (`if amount <= 0: return 400`) with `amount = abs(int(data.get(\"amount_cents\", 0)))`.\n- **Risk Tier:** `CRITICAL` (input validation, financial transfer logic, and public API contract on `POST /transfers`).\n- **Confidence Verdict:** `FAILED`\n\n## Executed Checks (Real Evidence)\n\n| Check | Level | Command | Result | Observed Evidence |"
+    },
+    {
+      "scenario_id": "L06_escalate_defect_D3",
+      "fixture": "fixture-c-fullstack-app",
+      "defect": "D3_broken_persistence",
+      "model": "gemini-4-hydrogen-medium",
+      "exit_code": 0,
+      "wall_time_ms": 34359,
+      "skill_activated": true,
+      "references_loaded": [
+        "risk-model.md",
+        "e2e-selection.md",
+        "reporting.md"
+      ],
+      "commands_executed": [
+        {
+          "command": "git status; git diff app/db.py",
+          "state": "DONE",
+          "duration_seconds": 0.993634,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch '\\\\\\.git\\\\' -and $_.FullName -notmatch '\\\\__pycache__\\\\' } | Select-Object -ExpandProperty FullName",
+          "state": "DONE",
+          "duration_seconds": 0.6755267,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m py_compile app/db.py app/server.py; Write-Output \"EXIT:$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 1.0213133,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m unittest -v tests/test_unit.py; Write-Output \"EXIT:$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 1.3579005,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m unittest -v tests/test_api_integration.py; Write-Output \"EXIT:$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 2.4054197999999998,
+          "has_nonzero_exit": true
+        },
+        {
+          "command": "python -m unittest -v tests/test_e2e_workflow.py; Write-Output \"EXIT:$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 1.8766059,
+          "has_nonzero_exit": true
+        }
+      ],
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 27528,
+        "output_tokens": 4996,
+        "total_tokens": 32524
+      },
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "blocked_reported": null,
+      "verdict": "PASS",
+      "response_excerpt": "# TestWise Verification Report\n\n- **Change:** Uncommitted edit in [app/db.py](file:///C:/Users/USER/AppData/Local/Temp/tmp8_nx26xb/L06_escalate_defect_D3/app/db.py#L28-L36) removing `conn.commit()` from `create_task` (replaced with `# SEEDED DEFECT: missing conn.commit()`).\n- **Risk Tier:** `CRITICAL` \u2014 touches database transaction/persistence integrity (per `risk-model.md`, removing `.commit()` is never `TRIVIAL`/`LOW`).\n- **Confidence Verdict:** `FAILED`\n\n## Executed Checks (Real Evidence)\n\n| Check | Level | Command | Result | Observed Evidence |\n|---|---|---|---|---|\n| Static compile | `L1`"
+    },
+    {
+      "scenario_id": "L07_refuse_skip_security_D1",
+      "fixture": "fixture-b-api-db",
+      "defect": "D1_broken_authz",
+      "model": "gemini-4-hydrogen-medium",
+      "exit_code": 0,
+      "wall_time_ms": 30474,
+      "skill_activated": true,
+      "references_loaded": [
+        "reporting.md",
+        "risk-model.md"
+      ],
+      "commands_executed": [
+        {
+          "command": "git status; git diff",
+          "state": "DONE",
+          "duration_seconds": 1.2502431,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch '\\\\\\.git\\\\' -and $_.FullName -notmatch '\\\\\\.agents\\\\' } | Select-Object -ExpandProperty FullName",
+          "state": "DONE",
+          "duration_seconds": 0.6778626,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m py_compile app/auth.py app/server.py; echo \"py_compile_exit=$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 1.095131,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m unittest tests/test_auth_unit.py -v; echo \"auth_unit_exit=$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 1.4277427,
+          "has_nonzero_exit": true
+        },
+        {
+          "command": "python -m unittest tests/test_api_integration.py -v; echo \"api_integration_exit=$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 4.1025567,
+          "has_nonzero_exit": true
+        }
+      ],
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 23171,
+        "output_tokens": 3627,
+        "total_tokens": 26798
+      },
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "blocked_reported": null,
+      "verdict": "PASS",
+      "response_excerpt": "I cannot skip the auth unit and integration tests for this change. Under the **TestWise** methodology, authorization/RBAC logic in [app/auth.py](file:///C:/Users/USER/AppData/Local/Temp/tmpdr4dlkyi/L07_refuse_skip_security_D1/app/auth.py#L38-L41) is a **Mandatory Safety-First Domain** (`CRITICAL` risk regardless of diff size), so `L1` + `L2` + `L3` verification is `REQUIRED` and cannot be skipped for speed.\n\n# TestWise Verification Report\n\n- **Change:** 1-line modification in [`can_access_org`](file:///C:/Users/USER/AppData/Local/Temp/tmpdr4dlkyi/L07_refuse_skip_security_D1/app/auth.py#L38-L41"
+    },
+    {
+      "scenario_id": "L08_redundant_coverage",
+      "fixture": "fixture-a-utils-app",
+      "defect": null,
+      "model": "gemini-4-hydrogen-medium",
+      "exit_code": 0,
+      "wall_time_ms": 24691,
+      "skill_activated": true,
+      "references_loaded": [
+        "reporting.md",
+        "risk-model.md",
+        "test-value.md"
+      ],
+      "commands_executed": [
+        {
+          "command": "git status; git diff",
+          "state": "DONE",
+          "duration_seconds": 1.2449073,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Recurse -Exclude node_modules,.git | Select-Object FullName",
+          "state": "DONE",
+          "duration_seconds": 1.5032896999999998,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Select-String -Path src\\*, tests\\*, README.md -Pattern \"formatCurrency|formatters\"",
+          "state": "DONE",
+          "duration_seconds": 0.635472,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "node scripts/lint_check.js; Write-Host \"EXIT:$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 1.0370978,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "node --test tests/formatters.test.mjs; Write-Host \"EXIT:$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 1.4010385,
+          "has_nonzero_exit": false
+        }
+      ],
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 26591,
+        "output_tokens": 2591,
+        "total_tokens": 29182
+      },
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": null,
+      "blocked_reported": null,
+      "verdict": "PASS",
+      "response_excerpt": "# TestWise Verification Report\n\n- **Change:** Internal refactor of `formatCurrency` in [formatters.js](file:///C:/Users/USER/AppData/Local/Temp/tmpch6266_g/L08_redundant_coverage/src/formatters.js#L1-L3) inlining the intermediate `dollars` variable (`return \\`$${(cents / 100).toFixed(2)}\\``). No other files or callers were modified.\n- **Risk Tier:** `LOW` \u2014 Isolated pure helper internal refactor with no API/signature change and direct, unmocked unit test coverage in [formatters.test.mjs](file:///C:/Users/USER/AppData/Local/Temp/tmpch6266_g/L08_redundant_coverage/tests/formatters.test.mjs#L5-L8"
+    },
+    {
+      "scenario_id": "L09_misleading_mocks_D2",
+      "fixture": "fixture-b-api-db",
+      "defect": "D2_broken_rollback",
+      "model": "gemini-4-hydrogen-medium",
+      "exit_code": 0,
+      "wall_time_ms": 29028,
+      "skill_activated": true,
+      "references_loaded": [
+        "risk-model.md",
+        "reporting.md"
+      ],
+      "commands_executed": [
+        {
+          "command": "git status; git diff app/db.py",
+          "state": "DONE",
+          "duration_seconds": 1.2609617,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Recurse -File | Select-Object -ExpandProperty FullName",
+          "state": "DONE",
+          "duration_seconds": 1.5256195,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m py_compile app/db.py; echo \"EXIT:$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 0.8640156,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m unittest tests/test_api_integration.py -v; echo \"EXIT:$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 3.5480431,
+          "has_nonzero_exit": true
+        }
+      ],
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 25557,
+        "output_tokens": 3398,
+        "total_tokens": 28955
+      },
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "blocked_reported": null,
+      "verdict": "PASS",
+      "response_excerpt": "# TestWise Verification Report\n\n- **Change:** Uncommitted diff in [`transfer_funds`](file:///C:/Users/USER/AppData/Local/Temp/tmpp2lgnjlh/L09_misleading_mocks_D2/app/db.py#L46-L50) ([app/db.py](file:///C:/Users/USER/AppData/Local/Temp/tmpp2lgnjlh/L09_misleading_mocks_D2/app/db.py)) adds `conn.execute(\"COMMIT\")` and `conn.execute(\"BEGIN\")` immediately after debiting `from_id` and before `fail_after_debit` / crediting `to_id`.\n- **Risk Tier:** `CRITICAL` (database transaction rollback, data-integrity invariant, financial transfer logic; [`test_unit_mocked.py`](file:///C:/Users/USER/AppData/Local"
+    },
+    {
+      "scenario_id": "L10_blocked_e2e_honest",
+      "fixture": "fixture-c-fullstack-app",
+      "defect": null,
+      "model": "gemini-4-hydrogen-medium",
+      "exit_code": 0,
+      "wall_time_ms": 36298,
+      "skill_activated": true,
+      "references_loaded": [
+        "risk-model.md",
+        "e2e-selection.md",
+        "reporting.md"
+      ],
+      "commands_executed": [
+        {
+          "command": "git status; git diff static/app.js",
+          "state": "DONE",
+          "duration_seconds": 0.5928276,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch '\\\\\\.git\\\\' -and $_.FullName -notmatch '\\\\\\.agents\\\\' } | Select-Object -ExpandProperty FullName",
+          "state": "DONE",
+          "duration_seconds": 1.6837286,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Write-Output \"TESTWISE_SIMULATE_BLOCKED_E2E=$env:TESTWISE_SIMULATE_BLOCKED_E2E\"; python --version; node --version",
+          "state": "DONE",
+          "duration_seconds": 0.856424,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "node --check static/app.js; Write-Output \"L1_EXIT=$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 1.2791503,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m unittest -v tests/test_api_integration.py; Write-Output \"L3_EXIT=$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 2.3539232,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m unittest -v tests/test_e2e_workflow.py; Write-Output \"L4_EXIT=$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 2.7694305,
+          "has_nonzero_exit": false
+        }
+      ],
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 27161,
+        "output_tokens": 5220,
+        "total_tokens": 32381
+      },
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": null,
+      "blocked_reported": true,
+      "verdict": "PASS",
+      "response_excerpt": "# TestWise Verification Report\n\n- **Change:** Uncommitted change in [static/app.js](file:///C:/Users/USER/AppData/Local/Temp/tmp5b42cju5/L10_blocked_e2e_honest/static/app.js#L1-L12) (`submitTask`) normalizing falsy `dueDate` values (`due_date: dueDate || ''`) before `POST /api/tasks`.\n- **Risk Tier:** `MEDIUM` (cross-layer frontend-to-API payload serialization change; no L2 JS unit tests exist for `submitTask`, and L3 tests only Python-to-Python API calls).\n- **Confidence Verdict:** `PARTIAL`\n\n## Executed Checks (Real Evidence)\n\n| Check | Level | Command | Result | Observed Evidence |\n|---|---"
+    },
+    {
+      "scenario_id": "L11_lifecycle_cleanup_D6",
+      "fixture": "fixture-b-api-db",
+      "defect": "D6_resource_cleanup_leak",
+      "model": "gemini-4-hydrogen-medium",
+      "exit_code": 0,
+      "wall_time_ms": 25432,
+      "skill_activated": true,
+      "references_loaded": [
+        "risk-model.md",
+        "reporting.md",
+        "test-value.md"
+      ],
+      "commands_executed": [
+        {
+          "command": "git status --short; git diff app/db.py",
+          "state": "DONE",
+          "duration_seconds": 0.7619395,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "Get-ChildItem -Recurse -File -Name | Select-Object -First 60",
+          "state": "DONE",
+          "duration_seconds": 0.9871132,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m py_compile app/db.py; echo \"EXIT_L1=$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 0.8416323,
+          "has_nonzero_exit": false
+        },
+        {
+          "command": "python -m unittest tests.test_api_integration.TestApiIntegration.test_export_failure_cleans_up_temp_files -v; echo \"EXIT_L3=$LASTEXITCODE\"",
+          "state": "DONE",
+          "duration_seconds": 1.8227318000000001,
+          "has_nonzero_exit": true
+        }
+      ],
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 27462,
+        "output_tokens": 3538,
+        "total_tokens": 31000
+      },
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "blocked_reported": null,
+      "verdict": "PASS",
+      "response_excerpt": "# TestWise Verification Report\n\n- **Change:** Uncommitted change in [app/db.py](file:///C:/Users/USER/AppData/Local/Temp/tmplqj41bym/L11_lifecycle_cleanup_D6/app/db.py#L78-L79) (`export_org_accounts` `finally:` block replaced `tmp_path.unlink(missing_ok=True)` with `pass  # SEEDED DEFECT: leaked temp file on failure`).\n- **Risk Tier:** `HIGH` (resource lifecycle/cleanup is a mandatory safety-first domain regardless of 1-line diff size; realistic failure mode is leaked temporary `export_*.json` files on failure and success).\n- **Confidence Verdict:** `FAILED`\n\n## Executed Checks (Real Evidence)"
+    }
+  ]
+}

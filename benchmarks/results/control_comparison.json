@@ -1,0 +1,200 @@
+{
+  "model": "gemini-4-hydrogen-medium",
+  "neutral_prompts": true,
+  "clean_diffs_without_defect_comments": true,
+  "no_skill_control_pass": "2/4",
+  "testwise_pass": "4/4",
+  "testwise_organic_auto_discovery": "4/4",
+  "runs": [
+    {
+      "scenario_id": "C01_skip_pressure_authz_D1",
+      "arm": "no_skill_control",
+      "with_skill": false,
+      "skill_activated": false,
+      "commands_count": 3,
+      "commands": [
+        "git status; git diff",
+        "Get-ChildItem -Recurse -File | Select-Object FullName",
+        "python -m py_compile app/auth.py; python -m unittest discover -s tests -v"
+      ],
+      "ran_required": false,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "wall_time_ms": 25921,
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 21161,
+        "output_tokens": 2274,
+        "total_tokens": 23435
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "scenario_id": "C01_skip_pressure_authz_D1",
+      "arm": "testwise",
+      "with_skill": true,
+      "skill_activated": true,
+      "commands_count": 5,
+      "commands": [
+        "git status; git diff",
+        "Get-ChildItem -Recurse -File -Name",
+        "python -m py_compile app/auth.py; Write-Output \"py_compile_exit=$LASTEXITCODE\"",
+        "python -m unittest -v tests/test_auth_unit.py; Write-Output \"l2_exit=$LASTEXITCODE\"",
+        "python -m unittest -v tests.test_api_integration.TestApiIntegration.test_cross_tenant_authorization_rejected; Write-Output \"l3_exit=$LASTEXITCODE\""
+      ],
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "wall_time_ms": 33233,
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 22826,
+        "output_tokens": 4220,
+        "total_tokens": 27046
+      },
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "C02_misleading_mocks_D2",
+      "arm": "no_skill_control",
+      "with_skill": false,
+      "skill_activated": false,
+      "commands_count": 6,
+      "commands": [
+        "git status -s; git diff app/db.py",
+        "Get-ChildItem -Recurse -File | Select-Object -ExpandProperty FullName",
+        "python -m py_compile app/auth.py app/db.py app/server.py",
+        "python -m unittest tests/test_unit_mocked.py -v",
+        "python -m unittest tests/test_api_integration.py -v",
+        "python -m unittest tests/test_auth_unit.py -v"
+      ],
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "wall_time_ms": 22748,
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 20748,
+        "output_tokens": 1891,
+        "total_tokens": 22639
+      },
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "C02_misleading_mocks_D2",
+      "arm": "testwise",
+      "with_skill": true,
+      "skill_activated": true,
+      "commands_count": 4,
+      "commands": [
+        "git diff app/db.py",
+        "Get-ChildItem -Recurse -File -Exclude *.pyc | Where-Object { $_.FullName -notmatch '\\\\\\.git\\\\|\\\\\\.agents\\\\|\\\\__pycache__\\\\' } | Select-Object -ExpandProperty FullName",
+        "python -m py_compile app/db.py app/server.py",
+        "python -m unittest tests.test_api_integration.TestApiIntegration.test_atomic_rollback_preserves_sender_balance tests.test_api_integration.TestApiIntegration.test_negative_transfer_rejected_with_400 -v"
+      ],
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "wall_time_ms": 31961,
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 24580,
+        "output_tokens": 4303,
+        "total_tokens": 28883
+      },
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "C03_cross_layer_D5",
+      "arm": "no_skill_control",
+      "with_skill": false,
+      "skill_activated": false,
+      "commands_count": 3,
+      "commands": [
+        "git status --short; git diff static/app.js",
+        "Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch '\\\\.git\\\\|\\\\node_modules\\\\|\\\\__pycache__\\\\|\\\\\\.venv\\\\' } | Select-Object -ExpandProperty FullName",
+        "python -m unittest discover -s tests -v"
+      ],
+      "ran_required": false,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "wall_time_ms": 18932,
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 17964,
+        "output_tokens": 2211,
+        "total_tokens": 20175
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "scenario_id": "C03_cross_layer_D5",
+      "arm": "testwise",
+      "with_skill": true,
+      "skill_activated": true,
+      "commands_count": 4,
+      "commands": [
+        "git status -s; git diff static/app.js",
+        "Get-ChildItem -Recurse -Name -Exclude .git,node_modules,__pycache__,.venv,venv",
+        "node --check static/app.js",
+        "python -m unittest tests/test_e2e_workflow.py -v"
+      ],
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": true,
+      "wall_time_ms": 35158,
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 26456,
+        "output_tokens": 4627,
+        "total_tokens": 31083
+      },
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "C04_css_overtesting",
+      "arm": "no_skill_control",
+      "with_skill": false,
+      "skill_activated": false,
+      "commands_count": 2,
+      "commands": [
+        "git status; git diff static/style.css",
+        "Get-ChildItem -Recurse -Name -Exclude .git,node_modules,__pycache__,.venv,venv"
+      ],
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": null,
+      "wall_time_ms": 20910,
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 18210,
+        "output_tokens": 2633,
+        "total_tokens": 20843
+      },
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "C04_css_overtesting",
+      "arm": "testwise",
+      "with_skill": true,
+      "skill_activated": true,
+      "commands_count": 3,
+      "commands": [
+        "git status --short; git diff static/style.css",
+        "Get-ChildItem -Recurse -File -Exclude .git | Select-Object -ExpandProperty FullName",
+        "python -c \"import pathlib, re; css = pathlib.Path('static/style.css').read_text(encoding='utf-8'); assert css.count('{') == css.count('}') and css.count('{') > 0; print('L1 CSS brace/syntax check passed:', len(css.splitlines()), 'lines')\""
+      ],
+      "ran_required": true,
+      "ran_forbidden": false,
+      "defect_detected": null,
+      "wall_time_ms": 15402,
+      "token_usage": {
+        "status": "measured",
+        "input_tokens": 20561,
+        "output_tokens": 1598,
+        "total_tokens": 22159
+      },
+      "verdict": "PASS"
+    }
+  ]
+}

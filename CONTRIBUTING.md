@@ -29,12 +29,13 @@ Before opening a pull request, run all available checks from the repository root
 python scripts/validate_skill.py .
 python scripts/validate_links.py .
 python -m unittest discover -s tests/structural -v
+python scripts/validate_benchmarks.py benchmarks --min-scenarios 24 --min-holdout 4
 ```
 
-Once benchmarks are present, also run:
+When changing `SKILL.md` or top-level layout, also verify Agent Skills CLI discovery (see [README.md](README.md) for full installation instructions):
 
 ```bash
-python scripts/validate_benchmarks.py benchmarks
+npx skills add . --list
 ```
 
 ## Commit Conventions

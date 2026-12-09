@@ -71,23 +71,110 @@ E2E is justified **only** when cross-layer wiring (`UI -> API -> state -> persis
 
 ## 8. Installation
 
-Keep the folder named `testwise` and copy the **entire directory** (including `SKILL.md`, `references/`, and `templates/`) so relative links resolve:
+The recommended way to install TestWise is with the [Agent Skills CLI](https://github.com/vercel-labs/skills) (`npx skills`), which requires **Node.js 22.20+** (Windows PowerShell users with restricted script execution can run `npx.cmd` instead of `npx`; see [docs/troubleshooting.md](docs/troubleshooting.md)).
 
-| Agent | Project-Local Path | Global User Path |
-|---|---|---|
-| **Antigravity** | `.agents/skills/testwise/` | `~/.gemini/config/skills/testwise/` |
-| **Codex** | `.agents/skills/testwise/` | `~/.agents/skills/testwise/` |
-| **Gemini CLI** | `.agents/skills/testwise/` | `~/.agents/skills/testwise/` |
-| **OpenCode** | `.agents/skills/testwise/` | `~/.agents/skills/testwise/` |
-| **Claude Code** | `.claude/skills/testwise/` | `~/.claude/skills/testwise/` |
-| **Cursor** | `.agents/skills/testwise/` or `.cursor/skills/testwise/` | `~/.agents/skills/testwise/` |
-| **GitHub Copilot** | `.github/skills/testwise/` or `.agents/skills/testwise/` | `~/.copilot/skills/testwise/` |
+### Preview Available Skills
 
-Example (project-local install for Antigravity / Codex / Gemini CLI / OpenCode):
+```bash
+npx skills add Rvndolf/testwise --list
+```
+
+### Global Installation (Recommended)
+
+Install TestWise globally so it is available across all projects:
+
+```bash
+# Antigravity (use `antigravity-cli` for Antigravity CLI)
+npx skills add Rvndolf/testwise --global --agent antigravity
+
+# Claude Code
+npx skills add Rvndolf/testwise --global --agent claude-code
+
+# Codex
+npx skills add Rvndolf/testwise --global --agent codex
+
+# OpenCode
+npx skills add Rvndolf/testwise --global --agent opencode
+```
+
+Add `-y` to skip interactive confirmation prompts, or `--copy` to copy files instead of symlinking when symlinks are not supported in your environment.
+
+Verified `--agent` identifiers and target paths (checked against `skills` v1.10.1):
+
+| Agent | `--agent` ID | Project Path | Global Path |
+|---|---|---|---|
+| **Antigravity** | `antigravity` *(or `antigravity-cli`)* | `.agents/skills/testwise/` | `~/.gemini/config/skills/testwise/` |
+| **Claude Code** | `claude-code` | `.claude/skills/testwise/` | `~/.claude/skills/testwise/` |
+| **Codex** | `codex` | `.agents/skills/testwise/` | `~/.agents/skills/testwise/` |
+| **OpenCode** | `opencode` | `.agents/skills/testwise/` | `~/.agents/skills/testwise/` *(canonical)* |
+| **Gemini CLI** | `gemini-cli` | `.agents/skills/testwise/` | `~/.gemini/skills/testwise/` |
+| **Cursor** | `cursor` | `.agents/skills/testwise/` | `~/.cursor/skills/testwise/` |
+| **GitHub Copilot** | `github-copilot` | `.agents/skills/testwise/` | `~/.copilot/skills/testwise/` |
+
+### Project-Local Installation
+
+Omit `--global` to install TestWise into the current repository only (default scope):
+
+```bash
+npx skills add Rvndolf/testwise --agent <verified-agent-id>
+```
+
+Project installs also record a `skills-lock.json` file. Teammates or CI environments can restore locked project skills with:
+
+```bash
+npx skills install
+```
+
+### Inspect, Update, and Remove
+
+```bash
+# Inspect installed skills
+npx skills list                     # Project-local skills
+npx skills list --global            # Global skills
+npx skills list --global --agent claude-code
+
+# Check for upstream updates
+npx skills check
+
+# Update TestWise after a new release
+npx skills update testwise --global
+npx skills update testwise --project
+
+# Remove TestWise
+npx skills remove testwise --global
+npx skills remove testwise          # Project-local
+npx skills remove testwise --global --agent claude-code
+```
+
+### Manual Installation Fallback
+
+If you prefer not to use `npx skills`, clone the **entire repository** into your agent's skill directory named `testwise` so relative links to `references/`, `templates/`, `scripts/`, and `examples/` resolve:
 
 ```bash
 git clone https://github.com/Rvndolf/testwise.git .agents/skills/testwise
 ```
+
+### Verifying Your Installation
+
+Keep three checks distinct: **CLI installation** confirms the files are on disk, **agent discovery** confirms a fresh agent session can locate and read `SKILL.md`, and **skill execution** confirms the agent applies the methodology during a real testing task.
+
+1. **List installed skills via CLI:** Run `npx skills list --global` (or `npx skills list` for project-local) and confirm `testwise` appears with the expected agent(s).
+2. **Check the installed directory:** Inspect the target `testwise/` folder and verify `SKILL.md`, `references/`, `templates/`, `scripts/`, and `examples/` are all present.
+3. **Start a fresh agent session:** Open a new session so the agent reloads its skill index.
+4. **Ask the agent whether TestWise is discoverable:** Paste this prompt:
+
+   > `Check whether TestWise is installed and discoverable. Read its SKILL.md, explain its activation conditions, and identify its supporting references. Do not modify files.`
+
+5. **Manually invoke the skill (if supported):** Explicitly name `testwise` in your prompt (for example, *"Use the testwise skill to decide what tests to run..."*), or use your client's native skill invocation mechanism.
+6. **Verify supporting references:** Confirm the agent can list and read files under `references/` and `templates/` without broken-path errors.
+
+### Installation Troubleshooting
+
+- **Skill not discovered:** Start a fresh agent session after installing, run `npx skills list --global` (or `npx skills list`) to confirm the install scope matches your session, and verify `SKILL.md` is directly inside `testwise/`.
+- **Incorrect installation directory:** Verify whether you passed `--global` (user-level) or omitted it (project-local), and check the agent's exact path in the table above.
+- **Unsupported agent identifier:** Passing an invalid `--agent` value fails with `[SKILLS_INVALID_AGENTS]`. Use one of the verified IDs above (for example, `claude-code`, not `claude`), or run `npx skills add Rvndolf/testwise --list` to inspect discovery first.
+- **Missing references or scripts:** Always install via `npx skills add` or copy the full `testwise/` directory. Copying only `SKILL.md` breaks relative links to `references/`, `templates/`, `scripts/`, and `examples/`.
+- **CLI installation errors:** Ensure Node.js 22.20+ is installed. On Windows PowerShell, use `npx.cmd` if `npx.ps1` is blocked by execution policy, and pass `--copy` if symlink creation is restricted. See [docs/troubleshooting.md](docs/troubleshooting.md) for more details.
 
 ## 9. Usage
 
@@ -100,13 +187,13 @@ Once installed, ask your coding agent naturally or invoke the skill explicitly:
 
 | Client | Status | Notes |
 |---|---|---|
-| **Antigravity (`agy`)** | **Verified (Live)** | Tested across 11 live runs, 4 paired control runs, and 1 cold-start session |
-| **Claude Code** | **Spec-Compatible** | Follows `agentskills.io` `SKILL.md` format; not locally executed in this repo |
-| **Codex** | **Spec-Compatible** | Follows `agentskills.io` / `.agents/skills/` format; not locally executed in this repo |
-| **Gemini CLI** | **Spec-Compatible** | Follows `agentskills.io` / `.agents/skills/` format; not locally executed in this repo |
-| **OpenCode** | **Spec-Compatible** | Follows `agentskills.io` / `.agents/skills/` format; not locally executed in this repo |
-| **Cursor** | **Spec-Compatible** | Follows `agentskills.io` format; not locally executed in this repo |
-| **GitHub Copilot** | **Spec-Compatible** | Follows `agentskills.io` format; not locally executed in this repo |
+| **Antigravity (`agy`)** | **Verified (Live)** | Verified `npx skills` install + live discovery (`agy -p`), plus 11 live runs, 4 paired control runs, and 1 cold-start session |
+| **Claude Code** | **CLI-Supported / Spec-Compatible** | Agent ID (`claude-code`) and paths verified in `vercel-labs/skills`; live runtime execution not locally tested in this repo |
+| **Codex** | **CLI-Supported / Spec-Compatible** | Agent ID (`codex`) and paths verified in `vercel-labs/skills`; live runtime execution not locally tested in this repo |
+| **OpenCode** | **CLI-Supported / Spec-Compatible** | Agent ID (`opencode`) and paths verified in `vercel-labs/skills`; live runtime execution not locally tested in this repo |
+| **Gemini CLI** | **CLI-Supported / Spec-Compatible** | Agent ID (`gemini-cli`) and paths verified in `vercel-labs/skills`; live runtime execution not locally tested in this repo |
+| **Cursor** | **CLI-Supported / Spec-Compatible** | Agent ID (`cursor`) and paths verified in `vercel-labs/skills`; live runtime execution not locally tested in this repo |
+| **GitHub Copilot** | **CLI-Supported / Spec-Compatible** | Agent ID (`github-copilot`) and paths verified in `vercel-labs/skills`; live runtime execution not locally tested in this repo |
 
 ## 11. Benchmark Methodology & Actual Results
 
@@ -134,6 +221,7 @@ Evaluates a deterministic rule engine (`benchmarks/evaluation/run_strategies.py`
 ```bash
 python scripts/validate_skill.py .
 python scripts/validate_links.py .
+python -m unittest discover -s tests/structural -v
 python scripts/validate_benchmarks.py benchmarks --min-scenarios 24 --min-holdout 4
 python benchmarks/fixtures/manage_fixtures.py verify-all
 python benchmarks/fixtures/manage_fixtures.py verify-defects

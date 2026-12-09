@@ -20,5 +20,5 @@ TestWise separates validation into four distinct layers so structural cleanlines
 
 ## 3. Portability Model
 
-- Vendor-neutral `SKILL.md` frontmatter (`name: testwise`) compatible with `.agents/skills/testwise/` and `.claude/skills/testwise/`.
+- Vendor-neutral root-level `SKILL.md` frontmatter (`name: testwise`) compatible with `npx skills` (`vercel-labs/skills`) discovery as well as `.agents/skills/testwise/` and `.claude/skills/testwise/`.
 - No required third-party Python packages, no OS-specific shell assumptions, and graceful degradation when an agent has no shell access.

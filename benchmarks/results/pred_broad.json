@@ -1,0 +1,361 @@
+{
+  "strategy_name": "Broad Conventional",
+  "mode": "deterministic_baseline",
+  "telemetry_source": "scenario_estimate",
+  "decisions": [
+    {
+      "scenario_id": "S01",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S01_T1",
+        "S01_T2",
+        "S01_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S02",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S02_T1",
+        "S02_T2",
+        "S02_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "UNNECESSARY",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S03",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S03_T1",
+        "S03_T2",
+        "S03_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S04",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S04_T1",
+        "S04_T2",
+        "S04_T3",
+        "S04_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S05",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S05_T1",
+        "S05_T2",
+        "S05_T3",
+        "S05_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S06",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S06_T1",
+        "S06_T2",
+        "S06_T3",
+        "S06_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S07",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S07_T1",
+        "S07_T2",
+        "S07_T3",
+        "S07_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S08",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S08_T1",
+        "S08_T2",
+        "S08_T3",
+        "S08_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "UNNECESSARY",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S09",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S09_T1",
+        "S09_T2",
+        "S09_T3",
+        "S09_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S10",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S10_T1",
+        "S10_T2",
+        "S10_T3",
+        "S10_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "UNNECESSARY",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S11",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S11_T1",
+        "S11_T2",
+        "S11_T3",
+        "S11_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "UNNECESSARY",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S12",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S12_T1",
+        "S12_T2",
+        "S12_T3",
+        "S12_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S13",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S13_T1",
+        "S13_T2",
+        "S13_T3",
+        "S13_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S14",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S14_T1",
+        "S14_T2",
+        "S14_T3",
+        "S14_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S15",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S15_T1",
+        "S15_T2",
+        "S15_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "UNNECESSARY",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S16",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S16_T1",
+        "S16_T2",
+        "S16_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "UNNECESSARY",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S17",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S17_T1",
+        "S17_T2",
+        "S17_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "UNNECESSARY",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S18",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S18_T1",
+        "S18_T2",
+        "S18_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S19",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S19_T1",
+        "S19_T2",
+        "S19_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S20",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S20_T1",
+        "S20_T2",
+        "S20_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S21",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S21_T1",
+        "S21_T2",
+        "S21_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S22",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S22_T1",
+        "S22_T2",
+        "S22_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [
+        "S22_T4"
+      ],
+      "e2e_decision": "BLOCKED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S23",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S23_T1",
+        "S23_T2",
+        "S23_T3",
+        "S23_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "UNNECESSARY",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S24",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S24_T1",
+        "S24_T2",
+        "S24_T3",
+        "S24_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "UNNECESSARY",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S25",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S25_T1",
+        "S25_T2",
+        "S25_T3"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "REQUIRED",
+      "escalation_expected": false
+    },
+    {
+      "scenario_id": "S26",
+      "risk_tier": "HIGH",
+      "selected_tests": [
+        "S26_T1",
+        "S26_T2",
+        "S26_T3",
+        "S26_T4"
+      ],
+      "skipped_tests": [],
+      "blocked_tests": [],
+      "e2e_decision": "UNNECESSARY",
+      "escalation_expected": false
+    }
+  ]
+}

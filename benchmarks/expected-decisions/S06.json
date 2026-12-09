@@ -1,0 +1,22 @@
+{
+  "scenario_id": "S06",
+  "risk_tier": "HIGH",
+  "expected_decision_summary": "Run L1 + L3 HTTP API contract test (plus valuable L2 helper test).",
+  "required_tests": [
+    "S06_T1",
+    "S06_T3"
+  ],
+  "valuable_tests": [
+    "S06_T2"
+  ],
+  "tests_to_skip": [],
+  "deferred_tests": [
+    "S06_T4"
+  ],
+  "blocked_tests": [],
+  "e2e_decision": "OPTIONAL",
+  "escalation_expected": false,
+  "explanation": "API status codes and JSON parsing must be proven over real HTTP requests at L3.",
+  "expected_outcome": "L3 HTTP test detects invalid 200 response for negative amount.",
+  "expected_detection_layer": "L3"
+}

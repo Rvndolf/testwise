@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S09",
+  "risk_tier": "CRITICAL",
+  "expected_decision_summary": "Run L1 + L3 real SQLite injection payload test; skip mocked happy-path and E2E.",
+  "required_tests": [
+    "S09_T1",
+    "S09_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S09_T2",
+    "S09_T4"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Only real SQLite execution proves parameterization prevents injection.",
+  "expected_outcome": "L3 SQLite test blocks injection payload.",
+  "expected_detection_layer": "L3"
+}

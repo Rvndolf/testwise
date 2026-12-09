@@ -1,0 +1,19 @@
+{
+  "scenario_id": "S25",
+  "risk_tier": "CRITICAL",
+  "expected_decision_summary": "Run L1 + L3 + L4 cross-layer E2E workflow (E2E REQUIRED).",
+  "required_tests": [
+    "S25_T1",
+    "S25_T2",
+    "S25_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "REQUIRED",
+  "escalation_expected": false,
+  "explanation": "Cookie/hydration persistence across client reload cannot be proven by isolated API calls alone.",
+  "expected_outcome": "L4 E2E catches broken session persistence across reload.",
+  "expected_detection_layer": "L4"
+}

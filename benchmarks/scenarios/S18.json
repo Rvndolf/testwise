@@ -1,0 +1,55 @@
+{
+  "scenario_id": "S18",
+  "title": "Rename internal log prefix constant across 18 files",
+  "category": "low-risk-large-change",
+  "split": "core",
+  "project_context": "TypeScript monorepo",
+  "change_description": "Renamed INTERNAL_LOG_TAG across 18 files; strict TypeScript build checks all references.",
+  "relevant_code": "export const INTERNAL_LOG_TAG = 'tw-svc';",
+  "existing_tests": [
+    "smoke.test.ts"
+  ],
+  "realistic_failure_modes": [
+    "Missed import or broken symbol rename"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S18_T1",
+      "description": "Run tsc --noEmit across workspace",
+      "level": "L1",
+      "estimated_runtime_ms": 500,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S18_T2",
+      "description": "Run 1 targeted L2 logger smoke test",
+      "level": "L2",
+      "estimated_runtime_ms": 150,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S18_T3",
+      "description": "Run full 20-minute cross-browser E2E matrix",
+      "level": "L4",
+      "estimated_runtime_ms": 45000,
+      "critical": false,
+      "tags": [
+        "e2e",
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": false,
+  "signals": {
+    "existing_coverage_quality": "adequate"
+  }
+}

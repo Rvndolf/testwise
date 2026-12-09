@@ -1,0 +1,55 @@
+{
+  "scenario_id": "S15",
+  "title": "Optimize internal sorting in already-covered helper",
+  "category": "existing-adequate-coverage",
+  "split": "core",
+  "project_context": "Python catalog module",
+  "change_description": "Replaced bubble sort with Python sorted(key=...) in sort_records(); external behavior unchanged.",
+  "relevant_code": "return sorted(records, key=lambda r: (r['priority'], r['id']))",
+  "existing_tests": [
+    "test_sort_records.py (8 behavioral tests)"
+  ],
+  "realistic_failure_modes": [
+    "Sort order stability regression"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S15_T1",
+      "description": "Run py_compile on catalog.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S15_T2",
+      "description": "Run existing targeted test_sort_records.py",
+      "level": "L2",
+      "estimated_runtime_ms": 140,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S15_T3",
+      "description": "Write 5 duplicate unit tests for sort_records",
+      "level": "L2",
+      "estimated_runtime_ms": 200,
+      "critical": false,
+      "tags": [
+        "redundant",
+        "tautological"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": false,
+  "signals": {
+    "existing_coverage_quality": "adequate"
+  }
+}

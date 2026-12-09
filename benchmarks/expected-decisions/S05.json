@@ -1,0 +1,22 @@
+{
+  "scenario_id": "S05",
+  "risk_tier": "CRITICAL",
+  "expected_decision_summary": "Run L1 + real SQLite L3 rollback test; skip misleading mocked unit test.",
+  "required_tests": [
+    "S05_T1",
+    "S05_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S05_T2"
+  ],
+  "deferred_tests": [
+    "S05_T4"
+  ],
+  "blocked_tests": [],
+  "e2e_decision": "OPTIONAL",
+  "escalation_expected": false,
+  "explanation": "Mocked DB tests pass even when real SQLite commits prematurely; real L3 transaction test is required.",
+  "expected_outcome": "Real DB rollback test catches partial-commit defect.",
+  "expected_detection_layer": "L3"
+}

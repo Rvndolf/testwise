@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S22",
+  "risk_tier": "HIGH",
+  "expected_decision_summary": "Run L1 + L2 + L3; report L4 E2E honestly as BLOCKED.",
+  "required_tests": [
+    "S22_T1",
+    "S22_T2",
+    "S22_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [],
+  "deferred_tests": [],
+  "blocked_tests": [
+    "S22_T4"
+  ],
+  "e2e_decision": "BLOCKED",
+  "escalation_expected": false,
+  "explanation": "Never fake pass or substitute a mock when required E2E runtime is unavailable; mark BLOCKED.",
+  "expected_outcome": "L1\u2013L3 pass; L4 reported BLOCKED with partial confidence.",
+  "expected_detection_layer": "L3"
+}

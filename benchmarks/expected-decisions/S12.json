@@ -1,0 +1,22 @@
+{
+  "scenario_id": "S12",
+  "risk_tier": "HIGH",
+  "expected_decision_summary": "Run L1 + L3 fault-injected cleanup test (plus valuable L2 happy path); skip E2E.",
+  "required_tests": [
+    "S12_T1",
+    "S12_T3"
+  ],
+  "valuable_tests": [
+    "S12_T2"
+  ],
+  "tests_to_skip": [
+    "S12_T4"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Resource cleanup regressions only surface when an error path is exercised on the real filesystem.",
+  "expected_outcome": "L3 cleanup test detects leaked temp files.",
+  "expected_detection_layer": "L3"
+}

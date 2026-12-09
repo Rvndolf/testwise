@@ -1,0 +1,70 @@
+{
+  "scenario_id": "S08",
+  "title": "Fix cross-tenant RBAC organization guard",
+  "category": "authorization",
+  "split": "core",
+  "project_context": "Multi-tenant API",
+  "change_description": "Updated can_access_org(user, org_id) to require matching org_id AND valid role.",
+  "relevant_code": "return user['org_id'] == org_id and user['role'] in ('admin', 'member')",
+  "existing_tests": [
+    "test_auth_unit.py"
+  ],
+  "realistic_failure_modes": [
+    "Admin of Org A can read Org B records (cross-tenant privilege escalation)"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S08_T1",
+      "description": "Run py_compile on auth.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S08_T2",
+      "description": "Run RBAC unit tests including cross-org denial",
+      "level": "L2",
+      "estimated_runtime_ms": 130,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S08_T3",
+      "description": "Run L3 HTTP GET /orgs/orgB/accounts with Org A token -> 403",
+      "level": "L3",
+      "estimated_runtime_ms": 360,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S08_T4",
+      "description": "Run unrelated CSV formatter tests",
+      "level": "L2",
+      "estimated_runtime_ms": 200,
+      "critical": false,
+      "tags": [
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "authorization",
+    "existing_coverage_quality": "partial"
+  },
+  "defect_detecting_tests": [
+    "S08_T2",
+    "S08_T3"
+  ]
+}

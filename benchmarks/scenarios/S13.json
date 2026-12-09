@@ -1,0 +1,67 @@
+{
+  "scenario_id": "S13",
+  "title": "Verify Stripe webhook signature and retry backoff",
+  "category": "external-integration",
+  "split": "core",
+  "project_context": "Billing webhook receiver",
+  "change_description": "Updated webhook signature timestamp tolerance and exponential retry schedule.",
+  "relevant_code": "verify_signature(payload, sig_header, tolerance=300)",
+  "existing_tests": [
+    "test_webhook.py"
+  ],
+  "realistic_failure_modes": [
+    "Spoofed webhook accepted or valid webhook rejected due to header parsing"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S13_T1",
+      "description": "Run py_compile on webhooks.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S13_T2",
+      "description": "Run L2 signature & backoff calculation unit tests",
+      "level": "L2",
+      "estimated_runtime_ms": 160,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S13_T3",
+      "description": "Run L3 local HTTP webhook stub integration test",
+      "level": "L3",
+      "estimated_runtime_ms": 390,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S13_T4",
+      "description": "Run live external vendor sandbox smoke test",
+      "level": "L4",
+      "estimated_runtime_ms": 25000,
+      "critical": false,
+      "tags": [
+        "e2e",
+        "deferred_ci"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": false,
+  "signals": {
+    "safety_domain": "api_contract",
+    "existing_coverage_quality": "partial"
+  }
+}

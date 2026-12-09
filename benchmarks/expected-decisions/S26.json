@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S26",
+  "risk_tier": "CRITICAL",
+  "expected_decision_summary": "Run L1 + L2 exact cents test + L3 real SQLite ledger test; skip misleading mock.",
+  "required_tests": [
+    "S26_T1",
+    "S26_T3",
+    "S26_T4"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S26_T2"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Financial billing + DB persistence is CRITICAL; mocked DB tests hide real schema/constraint errors.",
+  "expected_outcome": "L2 and L3 verify exact cents and real DB persistence.",
+  "expected_detection_layer": "L3"
+}

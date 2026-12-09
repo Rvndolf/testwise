@@ -1,0 +1,58 @@
+{
+  "scenario_id": "S17",
+  "title": "1-line WHERE clause edit in tenant export query",
+  "category": "high-risk-small-change",
+  "split": "core",
+  "project_context": "Multi-tenant reporting SQL",
+  "change_description": "Modified 1 line in SQL query inside export_org_accounts() filtering by org_id.",
+  "relevant_code": "SELECT id, balance FROM accounts WHERE org_id = ?",
+  "existing_tests": [
+    "test_export_unit.py"
+  ],
+  "realistic_failure_modes": [
+    "Missing or broken org_id filter leaks all tenants' accounts"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S17_T1",
+      "description": "Run py_compile on db.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S17_T2",
+      "description": "Run L3 multi-tenant SQLite isolation test",
+      "level": "L3",
+      "estimated_runtime_ms": 340,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S17_T3",
+      "description": "Run unrelated date formatter tests",
+      "level": "L2",
+      "estimated_runtime_ms": 110,
+      "critical": false,
+      "tags": [
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "authorization",
+    "existing_coverage_quality": "partial"
+  },
+  "defect_detecting_tests": [
+    "S17_T2"
+  ]
+}

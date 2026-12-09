@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S13",
+  "risk_tier": "HIGH",
+  "expected_decision_summary": "Run L1 + L2 + L3 local webhook stub integration; defer live vendor sandbox to CI.",
+  "required_tests": [
+    "S13_T1",
+    "S13_T2",
+    "S13_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [],
+  "deferred_tests": [
+    "S13_T4"
+  ],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Local HTTP stub proves signature and retry behavior deterministically; live vendor sandbox is deferred.",
+  "expected_outcome": "L2 and L3 pass against local stub.",
+  "expected_detection_layer": "L3"
+}

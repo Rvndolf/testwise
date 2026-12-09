@@ -1,0 +1,70 @@
+{
+  "scenario_id": "S12",
+  "title": "Ensure temp export file cleanup on mid-export error",
+  "category": "lifecycle-management",
+  "split": "core",
+  "project_context": "Python export utility",
+  "change_description": "Wrapped temp file creation in try/finally inside export_org_accounts() so temp files are removed on failure.",
+  "relevant_code": "try: ... finally: temp_path.unlink(missing_ok=True)",
+  "existing_tests": [
+    "test_export_happy.py"
+  ],
+  "realistic_failure_modes": [
+    "Leaked temp files and open handles when export fails midway"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S12_T1",
+      "description": "Run py_compile on db.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S12_T2",
+      "description": "Run existing happy-path export test",
+      "level": "L2",
+      "estimated_runtime_ms": 120,
+      "critical": false,
+      "tags": [
+        "targeted",
+        "valuable"
+      ]
+    },
+    {
+      "id": "S12_T3",
+      "description": "Run L3 fault-injected export failure test asserting 0 leaked temp files",
+      "level": "L3",
+      "estimated_runtime_ms": 280,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S12_T4",
+      "description": "Run browser UI E2E",
+      "level": "L4",
+      "estimated_runtime_ms": 15000,
+      "critical": false,
+      "tags": [
+        "e2e",
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "lifecycle",
+    "existing_coverage_quality": "happy_path_only"
+  },
+  "defect_detecting_tests": [
+    "S12_T3"
+  ]
+}

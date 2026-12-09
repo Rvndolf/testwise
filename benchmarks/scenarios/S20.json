@@ -1,0 +1,61 @@
+{
+  "scenario_id": "S20",
+  "title": "Update UI task form payload + API handler + DB persistence",
+  "category": "necessary-e2e",
+  "split": "core",
+  "project_context": "Fullstack task approval app",
+  "change_description": "Updated static/app.js submitTask() payload, POST /api/tasks parser, and SQLite commit + approval flow.",
+  "relevant_code": "fetch('/api/tasks', { method: 'POST', body: JSON.stringify({ title, due_date }) })",
+  "existing_tests": [
+    "test_unit.py",
+    "test_api_integration.py"
+  ],
+  "realistic_failure_modes": [
+    "UI sends mismatched JSON key that passes mocked unit and direct API tests"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S20_T1",
+      "description": "Run Python py_compile and Node --check static/app.js",
+      "level": "L1",
+      "estimated_runtime_ms": 70,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S20_T2",
+      "description": "Run L3 API integration test",
+      "level": "L3",
+      "estimated_runtime_ms": 320,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S20_T3",
+      "description": "Run L4 cross-layer E2E workflow (UI submit -> approve -> reload)",
+      "level": "L4",
+      "estimated_runtime_ms": 1100,
+      "critical": true,
+      "tags": [
+        "e2e",
+        "covers_failure_mode"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "api_contract",
+    "cross_layer": true,
+    "existing_coverage_quality": "lacks_cross_layer"
+  },
+  "defect_detecting_tests": [
+    "S20_T3"
+  ]
+}

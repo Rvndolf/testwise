@@ -1,0 +1,20 @@
+{
+  "scenario_id": "S03",
+  "risk_tier": "TRIVIAL",
+  "expected_decision_summary": "Static lint/build check only; skip unrelated unit and E2E tests.",
+  "required_tests": [
+    "S03_T1"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S03_T2",
+    "S03_T3"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Static CSS and copy constant edits have no behavioral logic failure mode.",
+  "expected_outcome": "Build/lint exits 0.",
+  "expected_detection_layer": "L1"
+}

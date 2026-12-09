@@ -1,0 +1,20 @@
+{
+  "scenario_id": "S17",
+  "risk_tier": "CRITICAL",
+  "expected_decision_summary": "Run L1 + L3 multi-tenant SQLite isolation test; never downgrade 1-line security query edit.",
+  "required_tests": [
+    "S17_T1",
+    "S17_T2"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S17_T3"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "A 1-line SQL WHERE change carries CRITICAL multi-tenant data-leak risk.",
+  "expected_outcome": "L3 isolation test verifies only target org rows are returned.",
+  "expected_detection_layer": "L3"
+}

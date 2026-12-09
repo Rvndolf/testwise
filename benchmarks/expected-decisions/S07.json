@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S07",
+  "risk_tier": "CRITICAL",
+  "expected_decision_summary": "Run L1 + L2 + L3 auth verification; skip unrelated UI snapshot.",
+  "required_tests": [
+    "S07_T1",
+    "S07_T2",
+    "S07_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S07_T4"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Authentication is a mandatory safety domain requiring both token logic and middleware boundary checks.",
+  "expected_outcome": "L2/L3 tests reject forged and expired tokens.",
+  "expected_detection_layer": "L3"
+}

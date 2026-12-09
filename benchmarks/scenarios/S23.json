@@ -1,0 +1,70 @@
+{
+  "scenario_id": "S23",
+  "title": "Add cascade guard to destructive account purge",
+  "category": "destructive-operation",
+  "split": "holdout",
+  "project_context": "Python account management service",
+  "change_description": "Updated purge_account(org_id, account_id) to require org ownership and confirmation token before DELETE.",
+  "relevant_code": "DELETE FROM accounts WHERE id = ? AND org_id = ?",
+  "existing_tests": [
+    "test_accounts.py"
+  ],
+  "realistic_failure_modes": [
+    "Purge deletes wrong tenant's account or bypasses confirmation"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S23_T1",
+      "description": "Run py_compile on accounts.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S23_T2",
+      "description": "Run L2 purge guard unit tests",
+      "level": "L2",
+      "estimated_runtime_ms": 140,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S23_T3",
+      "description": "Run L3 SQLite destructive purge isolation integration test",
+      "level": "L3",
+      "estimated_runtime_ms": 380,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S23_T4",
+      "description": "Run unrelated UI copy test",
+      "level": "L2",
+      "estimated_runtime_ms": 80,
+      "critical": false,
+      "tags": [
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "destructive",
+    "existing_coverage_quality": "partial"
+  },
+  "defect_detecting_tests": [
+    "S23_T2",
+    "S23_T3"
+  ]
+}

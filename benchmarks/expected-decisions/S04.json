@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S04",
+  "risk_tier": "LOW",
+  "expected_decision_summary": "Run L1 static + existing targeted L2 behavioral tests; skip private-helper unit tests and E2E.",
+  "required_tests": [
+    "S04_T1",
+    "S04_T2"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S04_T3",
+    "S04_T4"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Existing behavioral tests already verify filter_items; testing private helpers couples tests to internals.",
+  "expected_outcome": "Targeted behavioral tests pass.",
+  "expected_detection_layer": "L2"
+}

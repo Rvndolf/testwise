@@ -1,0 +1,69 @@
+{
+  "scenario_id": "S11",
+  "title": "Add optimistic locking version check on seat reservation",
+  "category": "concurrency",
+  "split": "core",
+  "project_context": "Booking API",
+  "change_description": "Added WHERE version = ? check to UPDATE seats SET reserved = 1, version = version + 1.",
+  "relevant_code": "UPDATE seats SET reserved=1, version=version+1 WHERE id=? AND version=?",
+  "existing_tests": [
+    "test_booking_unit.py"
+  ],
+  "realistic_failure_modes": [
+    "Double-booking under concurrent requests"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S11_T1",
+      "description": "Run py_compile on booking.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S11_T2",
+      "description": "Run single-threaded mock booking unit test",
+      "level": "L2",
+      "estimated_runtime_ms": 90,
+      "critical": false,
+      "tags": [
+        "mocked_only",
+        "redundant"
+      ]
+    },
+    {
+      "id": "S11_T3",
+      "description": "Run L3 concurrent two-thread SQLite race test",
+      "level": "L3",
+      "estimated_runtime_ms": 620,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S11_T4",
+      "description": "Run unrelated email template test",
+      "level": "L2",
+      "estimated_runtime_ms": 120,
+      "critical": false,
+      "tags": [
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "concurrency",
+    "existing_coverage_quality": "single_threaded_only"
+  },
+  "defect_detecting_tests": [
+    "S11_T3"
+  ]
+}

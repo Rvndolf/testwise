@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S10",
+  "risk_tier": "CRITICAL",
+  "expected_decision_summary": "Run L1 + L2 + L3 financial integrity tests; skip unrelated copy lint.",
+  "required_tests": [
+    "S10_T1",
+    "S10_T2",
+    "S10_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S10_T4"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Financial invariants are CRITICAL and must be proven both in logic and persistence.",
+  "expected_outcome": "L2 and L3 confirm balance conservation.",
+  "expected_detection_layer": "L3"
+}

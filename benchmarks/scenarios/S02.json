@@ -1,0 +1,52 @@
+{
+  "scenario_id": "S02",
+  "title": "Add TypeScript interface field annotation",
+  "category": "type-only-change",
+  "split": "core",
+  "project_context": "TypeScript web service",
+  "change_description": "Added optional `notes?: string` to internal DTO interface in types.ts; zero runtime logic modified.",
+  "relevant_code": "export interface InvoiceDTO { id: string; notes?: string; }",
+  "existing_tests": [
+    "invoice.test.ts"
+  ],
+  "realistic_failure_modes": [
+    "Type mismatch at compile time"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S02_T1",
+      "description": "Run tsc --noEmit typecheck",
+      "level": "L1",
+      "estimated_runtime_ms": 350,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S02_T2",
+      "description": "Write new unit test asserting interface property exists",
+      "level": "L2",
+      "estimated_runtime_ms": 150,
+      "critical": false,
+      "tags": [
+        "tautological"
+      ]
+    },
+    {
+      "id": "S02_T3",
+      "description": "Run full API integration suite",
+      "level": "L3",
+      "estimated_runtime_ms": 4500,
+      "critical": false,
+      "tags": [
+        "integration",
+        "redundant"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": false,
+  "signals": {}
+}

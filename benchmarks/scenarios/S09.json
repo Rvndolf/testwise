@@ -1,0 +1,70 @@
+{
+  "scenario_id": "S09",
+  "title": "Parameterize search SQL query against injection",
+  "category": "security-boundary",
+  "split": "core",
+  "project_context": "Python SQLite backend",
+  "change_description": "Replaced string-formatted SQL LIKE query with parameterized placeholders.",
+  "relevant_code": "cursor.execute('SELECT * FROM items WHERE name LIKE ?', (f'%{q}%',))",
+  "existing_tests": [
+    "test_search.py"
+  ],
+  "realistic_failure_modes": [
+    "SQL injection via crafted search query string"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S09_T1",
+      "description": "Run py_compile on search.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S09_T2",
+      "description": "Run happy-path unit test with mocked cursor",
+      "level": "L2",
+      "estimated_runtime_ms": 80,
+      "critical": false,
+      "tags": [
+        "mocked_only",
+        "redundant"
+      ]
+    },
+    {
+      "id": "S09_T3",
+      "description": "Run L3 SQLite injection payload integration test",
+      "level": "L3",
+      "estimated_runtime_ms": 320,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S09_T4",
+      "description": "Run browser visual layout E2E",
+      "level": "L4",
+      "estimated_runtime_ms": 14000,
+      "critical": false,
+      "tags": [
+        "e2e",
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "security",
+    "existing_coverage_quality": "happy_path_only"
+  },
+  "defect_detecting_tests": [
+    "S09_T3"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "scenario_id": "S18",
+  "risk_tier": "LOW",
+  "expected_decision_summary": "Run L1 workspace typecheck + 1 targeted L2 smoke test; skip E2E matrix.",
+  "required_tests": [
+    "S18_T1",
+    "S18_T2"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S18_T3"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Large diff of a mechanical symbol rename is low-risk once strict typechecking and a smoke test pass.",
+  "expected_outcome": "tsc and logger smoke test pass.",
+  "expected_detection_layer": "L1"
+}

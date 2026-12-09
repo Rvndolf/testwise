@@ -1,0 +1,20 @@
+{
+  "scenario_id": "S19",
+  "risk_tier": "LOW",
+  "expected_decision_summary": "Run L1 + targeted L2 unit test; skip unnecessary E2E.",
+  "required_tests": [
+    "S19_T1",
+    "S19_T2"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S19_T3"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Pure date formatting logic is 100% verifiable at L2; E2E adds high cost with zero extra signal.",
+  "expected_outcome": "L2 unit test verifies UTC date formatting.",
+  "expected_detection_layer": "L2"
+}

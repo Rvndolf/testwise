@@ -1,0 +1,69 @@
+{
+  "scenario_id": "S14",
+  "title": "Fix off-by-one boundary discount at $100.00",
+  "category": "regression-fix",
+  "split": "core",
+  "project_context": "Node.js pricing module",
+  "change_description": "Changed `total > 100` to `total >= 100` in calculateDiscount() so $100.00 orders receive 10% off.",
+  "relevant_code": "if (total >= 100) return roundCents(total * 0.10);",
+  "existing_tests": [
+    "pricing.test.mjs (tested $50 and $150 only)"
+  ],
+  "realistic_failure_modes": [
+    "Orders of exactly $100.00 receive $0 discount"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S14_T1",
+      "description": "Run node --check pricing.js",
+      "level": "L1",
+      "estimated_runtime_ms": 45,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S14_T2",
+      "description": "Run targeted pricing.test.mjs with $100.00 boundary regression test",
+      "level": "L2",
+      "estimated_runtime_ms": 130,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S14_T3",
+      "description": "Run full Node + Python unrelated integration suite",
+      "level": "L3",
+      "estimated_runtime_ms": 4000,
+      "critical": false,
+      "tags": [
+        "integration",
+        "unrelated"
+      ]
+    },
+    {
+      "id": "S14_T4",
+      "description": "Run browser E2E checkout",
+      "level": "L4",
+      "estimated_runtime_ms": 16000,
+      "critical": false,
+      "tags": [
+        "e2e",
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "existing_coverage_quality": "missing_boundary"
+  },
+  "defect_detecting_tests": [
+    "S14_T2"
+  ]
+}

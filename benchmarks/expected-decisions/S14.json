@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S14",
+  "risk_tier": "MEDIUM",
+  "expected_decision_summary": "Run L1 + targeted L2 boundary regression test; skip unrelated integration and E2E.",
+  "required_tests": [
+    "S14_T1",
+    "S14_T2"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S14_T3",
+    "S14_T4"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Pure pricing logic bug is completely proven by L2 boundary test at $99.99, $100.00, and $100.01.",
+  "expected_outcome": "L2 regression test catches $100.00 boundary bug.",
+  "expected_detection_layer": "L2"
+}

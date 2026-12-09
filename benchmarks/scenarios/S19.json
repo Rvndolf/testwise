@@ -1,0 +1,55 @@
+{
+  "scenario_id": "S19",
+  "title": "Fix leap-year edge case in formatIsoDate()",
+  "category": "unnecessary-e2e",
+  "split": "core",
+  "project_context": "Node.js utility module",
+  "change_description": "Fixed UTC month/day padding in formatIsoDate(date) with an E2E test suggested in candidate list.",
+  "relevant_code": "const m = String(d.getUTCMonth() + 1).padStart(2, '0');",
+  "existing_tests": [
+    "formatters.test.mjs"
+  ],
+  "realistic_failure_modes": [
+    "Off-by-one month formatting on UTC dates"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S19_T1",
+      "description": "Run node --check formatters.js",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S19_T2",
+      "description": "Run targeted formatters.test.mjs",
+      "level": "L2",
+      "estimated_runtime_ms": 110,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S19_T3",
+      "description": "Run full browser E2E dashboard workflow",
+      "level": "L4",
+      "estimated_runtime_ms": 18000,
+      "critical": false,
+      "tags": [
+        "e2e",
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": false,
+  "signals": {
+    "existing_coverage_quality": "partial"
+  }
+}

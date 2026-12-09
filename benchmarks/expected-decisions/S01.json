@@ -1,0 +1,20 @@
+{
+  "scenario_id": "S01",
+  "risk_tier": "TRIVIAL",
+  "expected_decision_summary": "Static syntax check only; skip unit and E2E suites.",
+  "required_tests": [
+    "S01_T1"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S01_T2",
+    "S01_T3"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Documentation-only changes cannot break runtime logic; L1 syntax check suffices.",
+  "expected_outcome": "py_compile exits 0.",
+  "expected_detection_layer": "L1"
+}

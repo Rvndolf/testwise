@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S11",
+  "risk_tier": "HIGH",
+  "expected_decision_summary": "Run L1 + L3 real concurrent SQLite race test; skip single-threaded mock and unrelated tests.",
+  "required_tests": [
+    "S11_T1",
+    "S11_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S11_T2",
+    "S11_T4"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Concurrency races cannot be reproduced with single-threaded mocks; L3 multi-thread DB test is required.",
+  "expected_outcome": "L3 race test ensures only one caller wins the seat.",
+  "expected_detection_layer": "L3"
+}

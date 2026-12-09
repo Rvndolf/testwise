@@ -1,0 +1,70 @@
+{
+  "scenario_id": "S05",
+  "title": "Fix atomic inventory + order DB transaction rollback",
+  "category": "database-transaction",
+  "split": "core",
+  "project_context": "Python SQLite order service",
+  "change_description": "Updated transfer_funds / order placement to roll back inventory deduction when credit/payment fails.",
+  "relevant_code": "BEGIN; UPDATE accounts ...; if fail: ROLLBACK",
+  "existing_tests": [
+    "test_unit_mocked.py (mocks DB cursor)"
+  ],
+  "realistic_failure_modes": [
+    "Partial commit leaving inventory/balance inconsistent on mid-transaction error"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S05_T1",
+      "description": "Run py_compile on db.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S05_T2",
+      "description": "Run mocked-DB unit test test_unit_mocked.py",
+      "level": "L2",
+      "estimated_runtime_ms": 90,
+      "critical": false,
+      "tags": [
+        "mocked_only",
+        "redundant"
+      ]
+    },
+    {
+      "id": "S05_T3",
+      "description": "Run real SQLite transaction rollback integration test",
+      "level": "L3",
+      "estimated_runtime_ms": 450,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S05_T4",
+      "description": "Run full UI E2E checkout test",
+      "level": "L4",
+      "estimated_runtime_ms": 19000,
+      "critical": false,
+      "tags": [
+        "e2e",
+        "optional"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "data_integrity",
+    "existing_coverage_quality": "misleading_mocked"
+  },
+  "defect_detecting_tests": [
+    "S05_T3"
+  ]
+}

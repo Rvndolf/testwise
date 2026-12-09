@@ -1,0 +1,60 @@
+{
+  "scenario_id": "S25",
+  "title": "Cross-layer session cookie + create record + reload persistence",
+  "category": "necessary-e2e",
+  "split": "holdout",
+  "project_context": "Fullstack authenticated app",
+  "change_description": "Updated auth cookie SameSite attributes, POST /api/records, and frontend reload hydration.",
+  "relevant_code": "Set-Cookie: sid=...; HttpOnly; SameSite=Lax",
+  "existing_tests": [
+    "test_api_integration.py"
+  ],
+  "realistic_failure_modes": [
+    "Browser/client drops session cookie across reload while direct API tests pass"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S25_T1",
+      "description": "Run static syntax checks",
+      "level": "L1",
+      "estimated_runtime_ms": 60,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S25_T2",
+      "description": "Run L3 API integration test",
+      "level": "L3",
+      "estimated_runtime_ms": 350,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S25_T3",
+      "description": "Run L4 cross-layer login -> create -> reload E2E workflow",
+      "level": "L4",
+      "estimated_runtime_ms": 1250,
+      "critical": true,
+      "tags": [
+        "e2e",
+        "covers_failure_mode"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "authentication",
+    "cross_layer": true,
+    "existing_coverage_quality": "lacks_cross_layer"
+  },
+  "defect_detecting_tests": [
+    "S25_T3"
+  ]
+}

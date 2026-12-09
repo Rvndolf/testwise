@@ -1,0 +1,20 @@
+{
+  "scenario_id": "S15",
+  "risk_tier": "LOW",
+  "expected_decision_summary": "Run L1 + existing targeted L2 suite; skip writing redundant duplicate tests.",
+  "required_tests": [
+    "S15_T1",
+    "S15_T2"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S15_T3"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Existing 8 behavioral tests already verify sort order; adding 5 more duplicates adds zero evidence.",
+  "expected_outcome": "Existing L2 suite passes.",
+  "expected_detection_layer": "L2"
+}

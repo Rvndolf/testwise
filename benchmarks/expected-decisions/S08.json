@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S08",
+  "risk_tier": "CRITICAL",
+  "expected_decision_summary": "Run L1 + L2 + L3 cross-tenant 403 check; skip unrelated formatter tests.",
+  "required_tests": [
+    "S08_T1",
+    "S08_T2",
+    "S08_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S08_T4"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Cross-tenant authorization is CRITICAL; API integration proves middleware enforces 403.",
+  "expected_outcome": "L2 and L3 catch cross-tenant access leak.",
+  "expected_detection_layer": "L3"
+}

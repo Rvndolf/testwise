@@ -1,0 +1,66 @@
+{
+  "scenario_id": "S04",
+  "title": "Extract private helper in covered module",
+  "category": "refactoring",
+  "split": "core",
+  "project_context": "Python catalog service",
+  "change_description": "Extracted private _normalize_tags() inside filters.py; public filter_items() signature and behavior unchanged.",
+  "relevant_code": "def _normalize_tags(raw): return {t.strip().lower() for t in raw}",
+  "existing_tests": [
+    "test_filters.py (6 behavioral tests)"
+  ],
+  "realistic_failure_modes": [
+    "Regression in tag normalization behavior"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S04_T1",
+      "description": "Run py_compile on filters.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S04_T2",
+      "description": "Run existing targeted test_filters.py",
+      "level": "L2",
+      "estimated_runtime_ms": 180,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S04_T3",
+      "description": "Write new unit tests for private _normalize_tags",
+      "level": "L2",
+      "estimated_runtime_ms": 120,
+      "critical": false,
+      "tags": [
+        "tautological",
+        "redundant"
+      ]
+    },
+    {
+      "id": "S04_T4",
+      "description": "Run browser E2E search flow",
+      "level": "L4",
+      "estimated_runtime_ms": 15000,
+      "critical": false,
+      "tags": [
+        "e2e",
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": false,
+  "signals": {
+    "existing_coverage_quality": "adequate"
+  }
+}

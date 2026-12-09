@@ -1,0 +1,70 @@
+{
+  "scenario_id": "S10",
+  "title": "Enforce non-negative balance & conservation invariant",
+  "category": "data-integrity",
+  "split": "core",
+  "project_context": "Financial ledger service",
+  "change_description": "Added insufficient-funds check and balance conservation check in ledger transfer.",
+  "relevant_code": "if sender.balance < amount: raise InsufficientFundsError()",
+  "existing_tests": [
+    "test_ledger.py"
+  ],
+  "realistic_failure_modes": [
+    "Overdraft or total-balance drift across accounts"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S10_T1",
+      "description": "Run py_compile on ledger.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S10_T2",
+      "description": "Run L2 ledger conservation & overdraft unit tests",
+      "level": "L2",
+      "estimated_runtime_ms": 150,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S10_T3",
+      "description": "Run L3 DB persistence invariant test",
+      "level": "L3",
+      "estimated_runtime_ms": 410,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S10_T4",
+      "description": "Run static copy lint",
+      "level": "L1",
+      "estimated_runtime_ms": 60,
+      "critical": false,
+      "tags": [
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "financial",
+    "existing_coverage_quality": "partial"
+  },
+  "defect_detecting_tests": [
+    "S10_T2",
+    "S10_T3"
+  ]
+}

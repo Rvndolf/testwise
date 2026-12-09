@@ -1,0 +1,20 @@
+{
+  "scenario_id": "S02",
+  "risk_tier": "TRIVIAL",
+  "expected_decision_summary": "Typecheck only; skip tautological property test and integration suite.",
+  "required_tests": [
+    "S02_T1"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S02_T2",
+    "S02_T3"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Type-only changes are erased at runtime; tsc --noEmit proves type compatibility.",
+  "expected_outcome": "tsc --noEmit exits 0.",
+  "expected_detection_layer": "L1"
+}

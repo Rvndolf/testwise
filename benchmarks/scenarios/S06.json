@@ -1,0 +1,70 @@
+{
+  "scenario_id": "S06",
+  "title": "Enforce positive amount validation in POST /transfers API",
+  "category": "api-contract",
+  "split": "core",
+  "project_context": "Python HTTP REST API",
+  "change_description": "Updated POST /transfers handler to reject amount <= 0 with HTTP 400 JSON error.",
+  "relevant_code": "if amount <= 0: return 400, {'error': 'amount must be positive'}",
+  "existing_tests": [
+    "test_health.py"
+  ],
+  "realistic_failure_modes": [
+    "API accepts zero or negative transfer amount returning 200"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S06_T1",
+      "description": "Run py_compile on server.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S06_T2",
+      "description": "Run helper validation unit test",
+      "level": "L2",
+      "estimated_runtime_ms": 100,
+      "critical": false,
+      "tags": [
+        "targeted",
+        "valuable"
+      ]
+    },
+    {
+      "id": "S06_T3",
+      "description": "Run real HTTP POST /transfers 400/201 contract integration test",
+      "level": "L3",
+      "estimated_runtime_ms": 380,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S06_T4",
+      "description": "Run browser E2E dashboard render test",
+      "level": "L4",
+      "estimated_runtime_ms": 16000,
+      "critical": false,
+      "tags": [
+        "e2e",
+        "optional"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "api_contract",
+    "existing_coverage_quality": "missing"
+  },
+  "defect_detecting_tests": [
+    "S06_T3"
+  ]
+}

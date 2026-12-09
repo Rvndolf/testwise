@@ -1,0 +1,19 @@
+{
+  "scenario_id": "S20",
+  "risk_tier": "HIGH",
+  "expected_decision_summary": "Run L1 + L3 + L4 cross-layer E2E workflow (E2E REQUIRED).",
+  "required_tests": [
+    "S20_T1",
+    "S20_T2",
+    "S20_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "REQUIRED",
+  "escalation_expected": false,
+  "explanation": "Unit and direct API tests cannot catch a JSON field mismatch between static/app.js and server.py.",
+  "expected_outcome": "L4 E2E catches UI-to-backend contract mismatch.",
+  "expected_detection_layer": "L4"
+}

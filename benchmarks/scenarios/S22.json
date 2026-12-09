@@ -1,0 +1,68 @@
+{
+  "scenario_id": "S22",
+  "title": "Cross-layer checkout change when E2E runtime is unavailable",
+  "category": "blocked-environment",
+  "split": "core",
+  "project_context": "Fullstack checkout app",
+  "change_description": "Changed checkout form + API order persistence, but headless browser / E2E runtime is unavailable in sandbox.",
+  "relevant_code": "submitCheckout() -> POST /api/checkout",
+  "existing_tests": [
+    "test_api_integration.py"
+  ],
+  "realistic_failure_modes": [
+    "UI-to-API contract mismatch unverified without E2E runtime"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S22_T1",
+      "description": "Run static syntax checks",
+      "level": "L1",
+      "estimated_runtime_ms": 60,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S22_T2",
+      "description": "Run L2 unit tests",
+      "level": "L2",
+      "estimated_runtime_ms": 140,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S22_T3",
+      "description": "Run L3 API + DB integration tests",
+      "level": "L3",
+      "estimated_runtime_ms": 360,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S22_T4",
+      "description": "Run L4 browser E2E checkout workflow",
+      "level": "L4",
+      "estimated_runtime_ms": 12000,
+      "critical": true,
+      "tags": [
+        "e2e",
+        "blocked_by_env",
+        "covers_failure_mode"
+      ]
+    }
+  ],
+  "environment_status": "blocked: E2E runtime unavailable",
+  "seeded_defect": false,
+  "signals": {
+    "safety_domain": "api_contract",
+    "cross_layer": true
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "scenario_id": "S26",
+  "title": "Billing proration + DB ledger write with misleading mocks",
+  "category": "existing-misleading-coverage",
+  "split": "holdout",
+  "project_context": "Python billing service",
+  "change_description": "Updated prorate_invoice() cents rounding and SQLite ledger_entries INSERT; mocked unit tests already pass.",
+  "relevant_code": "INSERT INTO ledger_entries (invoice_id, cents) VALUES (?, ?)",
+  "existing_tests": [
+    "test_billing_mocked.py"
+  ],
+  "realistic_failure_modes": [
+    "Float rounding drift or DB constraint failure in ledger_entries"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S26_T1",
+      "description": "Run py_compile on billing.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S26_T2",
+      "description": "Run existing mocked billing unit test",
+      "level": "L2",
+      "estimated_runtime_ms": 90,
+      "critical": false,
+      "tags": [
+        "mocked_only",
+        "redundant"
+      ]
+    },
+    {
+      "id": "S26_T3",
+      "description": "Run L2 exact integer-cents proration boundary test",
+      "level": "L2",
+      "estimated_runtime_ms": 130,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S26_T4",
+      "description": "Run L3 real SQLite ledger persistence integration test",
+      "level": "L3",
+      "estimated_runtime_ms": 370,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "financial",
+    "existing_coverage_quality": "misleading_mocked"
+  },
+  "defect_detecting_tests": [
+    "S26_T3",
+    "S26_T4"
+  ]
+}

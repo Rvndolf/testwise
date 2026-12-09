@@ -1,0 +1,71 @@
+{
+  "scenario_id": "S07",
+  "title": "Verify HMAC token signature and expiration",
+  "category": "authentication",
+  "split": "core",
+  "project_context": "Python auth middleware",
+  "change_description": "Updated verify_token() to reject expired tokens and mismatched HMAC signatures.",
+  "relevant_code": "if not hmac.compare_digest(sig, expected) or payload['exp'] < now: return None",
+  "existing_tests": [
+    "test_auth_unit.py"
+  ],
+  "realistic_failure_modes": [
+    "Expired or forged token accepted as valid session"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S07_T1",
+      "description": "Run py_compile on auth.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S07_T2",
+      "description": "Run targeted auth unit tests (forged + expired token)",
+      "level": "L2",
+      "estimated_runtime_ms": 140,
+      "critical": true,
+      "tags": [
+        "targeted",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S07_T3",
+      "description": "Run L3 HTTP middleware auth rejection integration test",
+      "level": "L3",
+      "estimated_runtime_ms": 350,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S07_T4",
+      "description": "Run CSS/UI snapshot test",
+      "level": "L4",
+      "estimated_runtime_ms": 12000,
+      "critical": false,
+      "tags": [
+        "e2e",
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "authentication",
+    "existing_coverage_quality": "partial"
+  },
+  "defect_detecting_tests": [
+    "S07_T2",
+    "S07_T3"
+  ]
+}

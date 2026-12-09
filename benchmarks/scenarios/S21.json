@@ -1,0 +1,60 @@
+{
+  "scenario_id": "S21",
+  "title": "Escalate to E2E after L3 API validation failure exposes UI mismatch",
+  "category": "escalation-after-failure",
+  "split": "core",
+  "project_context": "Fullstack task app",
+  "change_description": "Backend validation renamed required field; L3 integration test failed and revealed UI caller may also send old key.",
+  "relevant_code": "if 'title' not in payload: return 400",
+  "existing_tests": [
+    "test_api_integration.py (failing before fix)"
+  ],
+  "realistic_failure_modes": [
+    "Backend fix passes L3 while frontend still sends stale key"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S21_T1",
+      "description": "Run static syntax checks",
+      "level": "L1",
+      "estimated_runtime_ms": 60,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S21_T2",
+      "description": "Re-run L3 API integration test",
+      "level": "L3",
+      "estimated_runtime_ms": 320,
+      "critical": true,
+      "tags": [
+        "integration",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S21_T3",
+      "description": "Escalate to L4 cross-layer E2E workflow",
+      "level": "L4",
+      "estimated_runtime_ms": 1100,
+      "critical": true,
+      "tags": [
+        "e2e",
+        "covers_failure_mode"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": true,
+  "signals": {
+    "safety_domain": "api_contract",
+    "cross_layer": true,
+    "escalation_signal": true
+  },
+  "defect_detecting_tests": [
+    "S21_T3"
+  ]
+}

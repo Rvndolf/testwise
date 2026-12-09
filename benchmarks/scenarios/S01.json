@@ -1,0 +1,53 @@
+{
+  "scenario_id": "S01",
+  "title": "Update README and inline docstrings",
+  "category": "trivial-change",
+  "split": "core",
+  "project_context": "Python CLI library",
+  "change_description": "Updated docstrings in pricing.py and fixed typo in README.md; no executable code changed.",
+  "relevant_code": "# pricing.py docstring update only",
+  "existing_tests": [
+    "test_pricing.py"
+  ],
+  "realistic_failure_modes": [
+    "Broken markdown/syntax only if unclosed string literal"
+  ],
+  "candidate_tests": [
+    {
+      "id": "S01_T1",
+      "description": "Run python -m py_compile pricing.py",
+      "level": "L1",
+      "estimated_runtime_ms": 40,
+      "critical": true,
+      "tags": [
+        "static",
+        "covers_failure_mode"
+      ]
+    },
+    {
+      "id": "S01_T2",
+      "description": "Run full unit test suite",
+      "level": "L2",
+      "estimated_runtime_ms": 1200,
+      "critical": false,
+      "tags": [
+        "targeted",
+        "redundant"
+      ]
+    },
+    {
+      "id": "S01_T3",
+      "description": "Run browser E2E smoke test",
+      "level": "L4",
+      "estimated_runtime_ms": 18000,
+      "critical": false,
+      "tags": [
+        "e2e",
+        "unrelated"
+      ]
+    }
+  ],
+  "environment_status": "ready",
+  "seeded_defect": false,
+  "signals": {}
+}

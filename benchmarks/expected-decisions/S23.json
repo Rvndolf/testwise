@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S23",
+  "risk_tier": "CRITICAL",
+  "expected_decision_summary": "Run L1 + L2 + L3 destructive purge safety tests; skip unrelated copy test.",
+  "required_tests": [
+    "S23_T1",
+    "S23_T2",
+    "S23_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S23_T4"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Destructive delete operations are CRITICAL and require real DB isolation verification.",
+  "expected_outcome": "L3 integration verifies wrong-tenant accounts cannot be purged.",
+  "expected_detection_layer": "L3"
+}

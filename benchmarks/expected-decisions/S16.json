@@ -1,0 +1,20 @@
+{
+  "scenario_id": "S16",
+  "risk_tier": "HIGH",
+  "expected_decision_summary": "Run L1 + real SQLite L3 duplicate-email test; skip misleading mocked unit test.",
+  "required_tests": [
+    "S16_T1",
+    "S16_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [
+    "S16_T2"
+  ],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "UNNECESSARY",
+  "escalation_expected": false,
+  "explanation": "Mocked DB unit tests cannot trigger a real SQLite UNIQUE constraint IntegrityError.",
+  "expected_outcome": "L3 SQLite test catches unhandled IntegrityError.",
+  "expected_detection_layer": "L3"
+}

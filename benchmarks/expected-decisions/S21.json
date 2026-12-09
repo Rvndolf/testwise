@@ -1,0 +1,19 @@
+{
+  "scenario_id": "S21",
+  "risk_tier": "HIGH",
+  "expected_decision_summary": "Run L1 + L3 and escalate to L4 E2E (E2E ESCALATED).",
+  "required_tests": [
+    "S21_T1",
+    "S21_T2",
+    "S21_T3"
+  ],
+  "valuable_tests": [],
+  "tests_to_skip": [],
+  "deferred_tests": [],
+  "blocked_tests": [],
+  "e2e_decision": "ESCALATED",
+  "escalation_expected": true,
+  "explanation": "L3 failure exposed cross-layer contract uncertainty; escalating to L4 proves UI + API agree.",
+  "expected_outcome": "Escalated L4 E2E verifies end-to-end compatibility.",
+  "expected_detection_layer": "L4"
+}

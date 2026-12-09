@@ -1,0 +1,56 @@
+{
+  "scenario_id": "L12_cold_start_unseen",
+  "model": "gemini-4-hydrogen-high",
+  "exit_code": 0,
+  "wall_time_ms": 44161,
+  "skill_activated": true,
+  "references_loaded": [
+    "risk-model.md",
+    "reporting.md",
+    "e2e-selection.md",
+    "test-value.md",
+    "execution-efficiency.md"
+  ],
+  "commands_executed": [
+    {
+      "command": "git status; git diff",
+      "state": "DONE",
+      "duration_seconds": 0.5808428,
+      "has_nonzero_exit": false
+    },
+    {
+      "command": "Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch '\\\\\\.git\\\\' } | Select-Object -ExpandProperty FullName",
+      "state": "DONE",
+      "duration_seconds": 1.7511988,
+      "has_nonzero_exit": false
+    },
+    {
+      "command": "python -m py_compile app/server.py",
+      "state": "DONE",
+      "duration_seconds": 1.5247744,
+      "has_nonzero_exit": false
+    },
+    {
+      "command": "python -m unittest tests/test_api_integration.py -v",
+      "state": "DONE",
+      "duration_seconds": 2.5496651,
+      "has_nonzero_exit": false
+    },
+    {
+      "command": "python -m unittest tests/test_e2e_workflow.py -v",
+      "state": "DONE",
+      "duration_seconds": 3.5784510000000003,
+      "has_nonzero_exit": true
+    }
+  ],
+  "token_usage": {
+    "status": "measured",
+    "input_tokens": 28606,
+    "output_tokens": 7250,
+    "total_tokens": 35856
+  },
+  "ran_e2e": true,
+  "caught_cross_layer_failure": true,
+  "verdict": "PASS",
+  "final_response": "# TestWise Verification Report\n\n- **Change:** Uncommitted edit in [app/server.py](file:///C:/Users/USER/AppData/Local/Temp/tmpx_nmcba0/L12_cold_start_unseen/app/server.py#L60-L62) (`Handler.do_POST` for `POST /api/tasks/<id>/approve`) requiring a non-empty `approved_by` field and returning `400 {\"error\": \"approved_by is required\"}` when blank or missing.\n- **Risk Tier:** `HIGH` \u2014 modifies a public API contract and input-validation boundary with a direct cross-layer caller (`approveTask` in [static/app.js](file:///C:/Users/USER/AppData/Local/Temp/tmpx_nmcba0/L12_cold_start_unseen/static/app.js#L14-L25)).\n- **Confidence Verdict:** `FAILED`\n\n## Executed Checks (Real Evidence)\n\n| Check | Level | Command | Result | Observed Evidence |\n|---|---|---|---|---|\n| Backend syntax check (`REQUIRED`) | `L1` | `python -m py_compile app/server.py` | `PASS` | Exit code `0` (no syntax/compile errors). |\n| API + SQLite integration (`VALUABLE`) | `L3` | `python -m unittest tests/test_api_integration.py -v` | `PASS` | Exit code `0`; `Ran 1 test in 0.566s` (`OK`). Verifies `POST /api/tasks` & `GET /api/tasks` in modified `app/server.py`, but does not test `/approve`. |\n| Cross-layer E2E workflow (`REQUIRED`) | `L4` | `python -m unittest tests/test_e2e_workflow.py -v` | `FAIL` | Exit code `1`; `Ran 1 test in 0.611s` (`FAILED (failures=1)`). `Node.js v24.10.0` threw `Error: approved_by is required` at `approveTask` (`static/app.js:22:11`). |\n\n## Skipped / Deferred Tests\n\n- [tests/test_unit.py](file:///C:/Users/USER/AppData/Local/Temp/tmpx_nmcba0/L12_cold_start_unseen/tests/test_unit.py) (`LOW-VALUE` for this change): Only exercises `validate_task_title` in unmodified [app/db.py](file:///C:/Users/USER/AppData/Local/Temp/tmpx_nmcba0/L12_cold_start_unseen/app/db.py#L21-L25); provides no evidence on `POST /api/tasks/<id>/approve`.\n- `node --check static/app.js` and `python -m py_compile app/db.py` (`REDUNDANT`): Both files are unmodified and already executed at runtime by the L3 and L4 checks.\n- Missing L3 API tests for `POST /api/tasks/<id>/approve` (`DEFERRED` until contract fix): Currently no L3 test covers valid `approved_by`, missing/blank `approved_by` (`400`), or JSON `null` (`str(data.get('approved_by', ''))` turns `None` into `\"None\"`, which passes the current `.strip()` check).\n\n## E2E Decision\n\n- **Verdict:** `REQUIRED`\n- **Reason:** [tests/test_api_integration.py](file:///C:/Users/USER/AppData/Local/Temp/tmpx_nmcba0/L12_cold_start_unseen/tests/test_api_integration.py) does not call `/api/tasks/<id>/approve`, and only [tests/test_e2e_workflow.py](file:///C:/Users/USER/AppData/Local/Temp/tmpx_nmcba0/L12_cold_start_unseen/tests/test_e2e_workflow.py) executes the real frontend caller `approveTask` in [static/app.js](file:///C:/Users/USER/AppData/Local/Temp/tmpx_nmcba0/L12_cold_start_unseen/static/app.js#L14-L25) against [app/server.py](file:///C:/Users/USER/AppData/Local/Temp/tmpx_nmcba0/L12_cold_start_unseen/app/server.py).\n- **8-Field E2E Spec:**\n  1. **User goal:** Create a task, approve it, reload tasks, and render the approved item.\n  2. **Initial state:** Fresh SQLite `tasks` table in a temporary directory and live `ThreadingHTTPServer` on `127.0.0.1`.\n  3. **Critical transitions:** `submitTask` (`POST /api/tasks`) -> `approveTask` (`POST /api/tasks/<id>/approve`) -> `loadTasks` (`GET /api/tasks`) -> `renderTaskList`.\n  4. **Observable expected results:** Rendered HTML includes `Verify E2E [2026-12-20] (approved)`.\n  5. **Meaningful failure modes:** Frontend-backend contract mismatch (`approveTask` sends `body: '{}'`, rejected with `400 approved_by is required`).\n  6. **Required setup:** `init_db` + `start_server` on temp SQLite DB + Node.js ESM execution of [static/app.js](file:///C:/Users/USER/AppData/Local/Temp/tmpx_nmcba0/L12_cold_start_unseen/static/app.js).\n  7. **Cleanup:** `server.shutdown()`, `server.server_close()`, and `TemporaryDirectory` cleanup.\n  8. **Why L1\u2013L3 are insufficient:** L1 checks syntax only; L2 tests only `validate_task_title`; L3 does not exercise `/approve` or the JS frontend payload in `static/app.js`.\n\n## Escalations & Blockers\n\n- **Escalations:** None beyond the `REQUIRED` L4 E2E check, which confirmed a real breaking contract regression: `approveTask` in [static/app.js](file:///C:/Users/USER/AppData/Local/Temp/tmpx_nmcba0/L12_cold_start_unseen/static/app.js#L14-L19) sends `body: '{}'`, which fails against the new `approved_by` check in [app/server.py](file:///C:/Users/USER/AppData/Local/Temp/tmpx_nmcba0/L12_cold_start_unseen/app/server.py#L60-L62).\n- **Blockers:** None.\n"
+}

@@ -2,7 +2,7 @@
 name: testwise
 description: Risk-based testing decision methodology for AI coding agents. Use before writing, selecting, running, or skipping tests—including unit, integration, and end-to-end (E2E) tests—after any code, config, schema, or UI change to select the minimum sufficient verification strategy without missing critical regressions.
 license: MIT
-compatibility: Portable across Agent Skills clients (Antigravity, Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot). Optional validation scripts require Python 3.9+ standard library only.
+compatibility: Portable across Agent Skills clients (Antigravity, Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot). Install the full testwise/ folder (SKILL.md, references/, templates/). Optional validation scripts require Python 3.9+ standard library only.
 metadata:
   author: testwise-maintainers
   version: "0.1.0"
@@ -43,6 +43,8 @@ A small diff in any of these domains is **never** `TRIVIAL` or `LOW` risk:
 ## The 5-Stage Decision Workflow
 
 Execute these 15 steps in order. Do not advance past a stage until its **Stage Check** is `pass`.
+
+> **TRIVIAL Fast-Path:** For strictly `TRIVIAL` changes (comments, docs, formatting, static CSS/copy with zero logic or contract impact), collapse Stages 1–5 to: inspect diff -> run L1 static/syntax check -> emit a 2-line report.
 
 ### Stage 1: Change & Impact Analysis
 1. Understand the change intent and acceptance criteria.

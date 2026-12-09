@@ -6,6 +6,8 @@ applies controlled code changes or seeded defects, invokes real `agy -p` session
 parses stream-json traces for real commands, skill reads, defect detections, and
 token telemetry, and writes benchmarks/results/live_eval_results.json + .md.
 """
+from __future__ import annotations
+
 import argparse
 import concurrent.futures
 import json
@@ -233,6 +235,7 @@ def parse_stream_json(raw_stdout: str) -> dict:
                             "has_nonzero_exit": ("Command exited with code 0" not in tinfo_str and "Command exited with code" in tinfo_str)
                             or ("FAIL" in tinfo_str)
                             or (state == "ERROR"),
+                            "e2e_skip_observed": "BLOCKED: E2E runtime unavailable" in tinfo_str,
                         }
                     )
         elif etype == "result":
@@ -330,7 +333,7 @@ def run_one(sc: dict, model: str, raw_dir: Path) -> dict:
             "defect_detected": defect_detected if sc["expect_defect"] else None,
             "blocked_reported": blocked_reported if sc["expect_blocked"] else None,
             "verdict": "PASS" if ok else "FAIL",
-            "response_excerpt": parsed["final_response"][:600],
+            "final_response": parsed["final_response"],
         }
 
 

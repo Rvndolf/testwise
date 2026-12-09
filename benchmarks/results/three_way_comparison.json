@@ -22,6 +22,8 @@
         "failure_detection_rate": 1.0,
         "total_executions": 92,
         "total_runtime_ms": 260845,
+        "raw_composite": 62.62,
+        "effective_score": 62.62,
         "decision_quality_score": 62.62,
         "score_status": "VALID"
       },
@@ -39,6 +41,8 @@
         "failure_detection_rate": 1.0,
         "total_executions": 77,
         "total_runtime_ms": 257295,
+        "raw_composite": 61.69,
+        "effective_score": 61.69,
         "decision_quality_score": 61.69,
         "score_status": "VALID"
       },
@@ -56,6 +60,8 @@
         "failure_detection_rate": 1.0,
         "total_executions": 15,
         "total_runtime_ms": 3550,
+        "raw_composite": 75.0,
+        "effective_score": 75.0,
         "decision_quality_score": 75.0,
         "score_status": "VALID"
       }
@@ -82,7 +88,9 @@
         "failure_detection_rate": 0.3529,
         "total_executions": 47,
         "total_runtime_ms": 5825,
-        "decision_quality_score": 65.3,
+        "raw_composite": 65.3,
+        "effective_score": 0.0,
+        "decision_quality_score": 0.0,
         "score_status": "FAILED_SAFETY_GATE"
       },
       "core": {
@@ -99,7 +107,9 @@
         "failure_detection_rate": 0.3077,
         "total_executions": 40,
         "total_runtime_ms": 5275,
-        "decision_quality_score": 66.63,
+        "raw_composite": 66.63,
+        "effective_score": 0.0,
+        "decision_quality_score": 0.0,
         "score_status": "FAILED_SAFETY_GATE"
       },
       "holdout": {
@@ -116,7 +126,9 @@
         "failure_detection_rate": 0.5,
         "total_executions": 7,
         "total_runtime_ms": 550,
-        "decision_quality_score": 59.17,
+        "raw_composite": 59.17,
+        "effective_score": 0.0,
+        "decision_quality_score": 0.0,
         "score_status": "FAILED_SAFETY_GATE"
       }
     },
@@ -142,6 +154,8 @@
         "failure_detection_rate": 1.0,
         "total_executions": 62,
         "total_runtime_ms": 14325,
+        "raw_composite": 100.0,
+        "effective_score": 100.0,
         "decision_quality_score": 100.0,
         "score_status": "VALID"
       },
@@ -159,6 +173,8 @@
         "failure_detection_rate": 1.0,
         "total_executions": 50,
         "total_runtime_ms": 10995,
+        "raw_composite": 100.0,
+        "effective_score": 100.0,
         "decision_quality_score": 100.0,
         "score_status": "VALID"
       },
@@ -176,6 +192,8 @@
         "failure_detection_rate": 1.0,
         "total_executions": 12,
         "total_runtime_ms": 3330,
+        "raw_composite": 100.0,
+        "effective_score": 100.0,
         "decision_quality_score": 100.0,
         "score_status": "VALID"
       }

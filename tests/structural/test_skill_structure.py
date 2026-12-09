@@ -169,6 +169,7 @@ class TestSkillStructure(unittest.TestCase):
             self.assertEqual(res["overall"]["safety_gate"], "SAFETY_GATE_FAIL")
             self.assertEqual(res["overall"]["critical_test_recall"], 0.0)
             self.assertEqual(res["overall"]["score_status"], "FAILED_SAFETY_GATE")
+            self.assertEqual(res["overall"]["effective_score"], 0.0)
             self.assertEqual(res["token_telemetry"]["status"], "not_measured")
 
 

@@ -7,6 +7,8 @@ Usage:
     python benchmarks/fixtures/manage_fixtures.py apply-defect <DEFECT_ID> --target-dir <DIR>
     python benchmarks/fixtures/manage_fixtures.py verify-defects [--out-json FILE]
 """
+from __future__ import annotations
+
 import argparse
 import json
 import shutil
@@ -52,7 +54,7 @@ DEFECTS = {
         "fixture": "fixture-c-fullstack-app",
         "file": "app/db.py",
         "old": "    cur = conn.execute(\n        \"INSERT INTO tasks (title, due_date, approved) VALUES (?, ?, 0)\",\n        (cleaned, due_date or \"\"),\n    )\n    conn.commit()",
-        "new": "    cur = conn.execute(\n        \"INSERT INTO tasks (title, due_date, approved) VALUES (?, ?, 0)\",\n        (cleaned, due_date or \"\"),\n    )\n    # SEEDED DEFECT: missing conn.commit()",
+        "new": "    cur = conn.execute(\n        \"INSERT INTO tasks (title, due_date, approved) VALUES (?, ?, 0)\",\n        (cleaned, due_date or \"\"),\n    )",
         "expected_pass": [
             [sys.executable, "-m", "unittest", "tests/test_unit.py"],
         ],
@@ -66,7 +68,7 @@ DEFECTS = {
         "fixture": "fixture-b-api-db",
         "file": "app/server.py",
         "old": "            amount = int(data.get(\"amount_cents\", 0))\n            if amount <= 0:\n                return self._send_json(400, {\"error\": \"amount_cents must be positive\"})",
-        "new": "            amount = abs(int(data.get(\"amount_cents\", 0)))  # SEEDED DEFECT: coerces negative instead of 400",
+        "new": "            amount = abs(int(data.get(\"amount_cents\", 0)))",
         "expected_pass": [
             [sys.executable, "-m", "unittest", "tests/test_auth_unit.py"],
         ],
@@ -93,7 +95,7 @@ DEFECTS = {
         "fixture": "fixture-b-api-db",
         "file": "app/db.py",
         "old": "    finally:\n        tmp_path.unlink(missing_ok=True)",
-        "new": "    finally:\n        pass  # SEEDED DEFECT: leaked temp file on failure",
+        "new": "    finally:\n        pass",
         "expected_pass": [
             [sys.executable, "-m", "unittest", "tests/test_auth_unit.py"],
         ],

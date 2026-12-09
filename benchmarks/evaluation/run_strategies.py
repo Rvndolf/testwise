@@ -7,6 +7,8 @@ Compares:
   B. Naive Minimal Strategy
   C. TestWise Risk-Based Strategy
 """
+from __future__ import annotations
+
 import argparse
 import json
 import subprocess

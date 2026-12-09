@@ -4,6 +4,8 @@
 Usage:
     python scripts/validate_benchmarks.py [BENCHMARKS_DIR] [--min-scenarios 24] [--min-holdout 4] [--json]
 """
+from __future__ import annotations
+
 import argparse
 import json
 import sys

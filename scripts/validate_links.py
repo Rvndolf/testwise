@@ -9,6 +9,8 @@ Fixes known pitfalls in lightweight link checkers:
 Usage:
     python scripts/validate_links.py [ROOT] [--skip DIR ...] [--json]
 """
+from __future__ import annotations
+
 import argparse
 import json
 import re

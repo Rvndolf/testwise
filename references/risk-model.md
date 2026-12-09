@@ -10,7 +10,7 @@ Read this reference at **Stage 2** when assessing failure modes, assigning a ris
 | **LOW** | Isolated pure helper, non-critical UI tweak, internal refactor with strong existing behavioral tests | L1 + targeted L2 existing tests. New tests only if existing coverage has a clear gap. |
 | **MEDIUM** | Non-trivial business logic, bug fix, config/env change, internal module boundary | L1 + targeted L2 (new regression test if bug fix lacks coverage) + L3 if boundary touched. |
 | **HIGH** | Public API contract, schema/migration, concurrency/locking, lifecycle/resource cleanup, external integration | L1 + L2 + L3 real boundary integration tests. Consider L4 E2E if cross-layer user state is affected. |
-| **CRITICAL** | Auth, authorization/RBAC, security boundaries, data integrity/transactions, destructive operations, financial/billing | L1 + L2 + L3 mandatory; L4 E2E if user-facing critical workflow. **Never skip.** |
+| **CRITICAL** | Auth, authorization/RBAC, security boundaries, data integrity/transactions, destructive operations, financial/billing | L1 + L2 + L3 mandatory (for pure in-memory modules with no I/O, DB, or HTTP boundary, mark L3 `N/A` and state why in the report); L4 E2E if user-facing critical workflow. **Never skip.** |
 
 ## 2. Diff Size vs. Risk (Anti-Heuristic Rule)
 

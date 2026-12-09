@@ -4,6 +4,8 @@
 Usage:
     python scripts/validate_skill.py [ROOT] [--json]
 """
+from __future__ import annotations
+
 import argparse
 import json
 import re

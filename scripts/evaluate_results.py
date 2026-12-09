@@ -6,6 +6,8 @@ Usage:
         --scenarios benchmarks/scenarios --predictions pred1.json [pred2.json ...] \
         [--out-json out.json] [--out-md out.md]
 """
+from __future__ import annotations
+
 import argparse
 import json
 import sys
@@ -137,7 +139,7 @@ def evaluate_split(
     defect_rate = safe_div(defect_caught, defect_total) if defect_total > 0 else None
 
     safety_gate_pass = crit_recall == 1.0
-    composite = round(
+    raw_composite = round(
         100.0
         * (
             0.35 * req_recall
@@ -148,6 +150,7 @@ def evaluate_split(
         ),
         2,
     )
+    effective_score = raw_composite if safety_gate_pass else 0.0
 
     return {
         "scenario_count": len(sids),
@@ -163,7 +166,9 @@ def evaluate_split(
         "failure_detection_rate": round(defect_rate, 4) if defect_rate is not None else None,
         "total_executions": total_executions,
         "total_runtime_ms": total_runtime_ms,
-        "decision_quality_score": composite,
+        "raw_composite": raw_composite,
+        "effective_score": effective_score,
+        "decision_quality_score": effective_score,
         "score_status": "VALID" if safety_gate_pass else "FAILED_SAFETY_GATE",
     }
 
@@ -194,21 +199,56 @@ def evaluate_strategy(pred_file: Path, expected_map: dict[str, dict], scenarios_
 
 
 def format_markdown(results: list[dict]) -> str:
+    modes = sorted({r.get("mode", "unknown") for r in results})
+    sources = sorted({r.get("telemetry_source", "scenario_estimate") for r in results})
     lines = [
         "# TestWise Benchmark Evaluation Summary",
         "",
-        "| Strategy | Safety Gate | Critical Recall | Required Recall | Redundancy Avoidance | E2E Prec | E2E Rec | Executions | Runtime (ms) | Score |",
+        f"> **Evaluation Type:** Deterministic Policy Simulation (`modes={', '.join(modes)}`, `runtime_source={', '.join(sources)}`). "
+        "Runtimes are scenario estimates, not live agent telemetry. Strategies failing the Critical Test Recall safety gate (`< 100%`) have their effective score capped at `0.0`.",
+        "",
+        "## Overall (All Scenarios)",
+        "",
+        "| Strategy | Safety Gate | Critical Recall | Required Recall | Redundancy Avoidance | E2E Prec | E2E Rec | Executions | Est. Runtime (ms) | Effective Score |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in results:
         o = r["overall"]
-        score_str = f"{o['decision_quality_score']} ({o['score_status']})"
+        score_str = (
+            f"{o['effective_score']} ({o['score_status']})"
+            if o["score_status"] == "VALID"
+            else f"{o['effective_score']} ({o['score_status']}; raw {o['raw_composite']})"
+        )
         lines.append(
             f"| {r['strategy_name']} | {o['safety_gate']} | {o['critical_test_recall']:.2%} | "
             f"{o['required_test_recall']:.2%} | {o['redundancy_avoidance']:.2%} | "
             f"{o['e2e_precision']:.2%} | {o['e2e_recall']:.2%} | "
             f"{o['total_executions']} | {o['total_runtime_ms']} | {score_str} |"
         )
+    if any(r.get("holdout") for r in results):
+        lines.extend(
+            [
+                "",
+                "## Holdout Split",
+                "",
+                "| Strategy | Safety Gate | Critical Recall | Required Recall | Redundancy Avoidance | E2E Prec | E2E Rec | Effective Score |",
+                "|---|---|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for r in results:
+            h = r.get("holdout")
+            if not h:
+                continue
+            score_str = (
+                f"{h['effective_score']} ({h['score_status']})"
+                if h["score_status"] == "VALID"
+                else f"{h['effective_score']} ({h['score_status']}; raw {h['raw_composite']})"
+            )
+            lines.append(
+                f"| {r['strategy_name']} | {h['safety_gate']} | {h['critical_test_recall']:.2%} | "
+                f"{h['required_test_recall']:.2%} | {h['redundancy_avoidance']:.2%} | "
+                f"{h['e2e_precision']:.2%} | {h['e2e_recall']:.2%} | {score_str} |"
+            )
     return "\n".join(lines) + "\n"
 
 
